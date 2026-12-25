@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4139752120547020" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QV0REXZN5D"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config','G-QV0REXZN5D');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issue 01, the digital magazine | Cosmopolitan Art Magazine Pakistan</title>
+<meta name="description" content="Read Issue 01 of Cosmopolitan Art Magazine Pakistan as a digital magazine: artists, exhibitions, food and culture across 60 pages.">
+<link rel="canonical" href="https://cosmopolitanartmagazinepk.online/issue-01-magazine.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Issue 01: every measurement is in page units (--u = 1/560 of a page's width), so a spread scales like print */
+:root{
+  color-scheme:light;
+  --ink:#111;--paper:#fff;--muted:#5a5a5a;--magenta:#a01a60;--pink:#d4578a;--blush:#f9e9f0;--petal:#ffc9de;
+  --red:#b8101c;--crane:#c4c2c7;--leaf:#feffdf;--bar:69px;
+  --serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;
+  --pw:min(calc((100svh - 105px)*.8),calc((100vw - 128px)/2));
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--blush);color:var(--ink);font-family:var(--sans);overflow:hidden}
+img{display:block;max-width:none}
+a{color:inherit}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
+
+/* Reader bar */
+.bar{position:fixed;inset:0 0 auto;z-index:50;height:var(--bar);display:flex;align-items:center;gap:clamp(12px,1.6vw,26px);padding-inline:max(4vw,16px);background:#fff;border-bottom:1px solid var(--ink)}
+.logo{font:700 clamp(19px,1.9vw,25px)/1 var(--serif);letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.logo em{color:var(--pink)}
+.bar button,.bar .pdf{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px;font-size:15px;font-weight:500;white-space:nowrap;text-decoration:none}
+.bar button:hover,.bar .pdf:hover{color:var(--magenta);text-decoration:underline;text-underline-offset:6px}
+.bar .pdf{min-height:42px;padding:6px 18px;background:var(--ink);color:#fff}
+.bar .pdf:hover{background:var(--magenta);color:#fff;text-decoration:none}
+.where{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:15px;font-variant-numeric:tabular-nums}
+.where output{min-width:9.5em;text-align:right;white-space:nowrap}
+input[type=range]{width:clamp(90px,16vw,240px);height:44px;accent-color:var(--magenta);cursor:pointer}
+
+/* The book */
+.stage{position:fixed;inset:var(--bar) 0 0;display:grid;place-items:center;overflow:hidden}
+.book{position:relative;width:calc(var(--pw)*2);height:calc(var(--pw)*1.25);perspective:2600px;transition:transform 1s cubic-bezier(.45,.05,.2,1)}
+.book.start{transform:translateX(calc(var(--pw)*-.5))}
+.book.end{transform:translateX(calc(var(--pw)*.5))}
+.leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-style:preserve-3d;transform-origin:0 50%;transition:transform 1s cubic-bezier(.45,.05,.2,1)}
+.leaf.turned{transform:rotateY(-180deg)}
+.leaf.away{visibility:hidden}
+.still,.still *{transition:none!important}
+.page{--u:calc(var(--pw)/560);--m:calc(var(--u)*46);position:absolute;inset:0;overflow:hidden;background:var(--paper);backface-visibility:hidden;display:flex;flex-direction:column;padding:var(--m) var(--m) calc(var(--u)*56);box-shadow:0 calc(var(--u)*8) calc(var(--u)*34) #5c1c3a33}
+.back{transform:rotateY(180deg)}
+.page::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0000002b,#0000000d 3%,transparent 9%)}
+.back::after{background:linear-gradient(270deg,#0000002b,#0000000d 3%,transparent 9%)}
+.turn{position:fixed;top:var(--bar);bottom:0;width:64px;z-index:40;display:grid;place-items:center}
+.turn svg{width:34px;height:34px;transition:transform .25s}
+.turn:hover svg{transform:scale(1.25)}
+.turn[disabled]{visibility:hidden}
+#prev{left:0}#next{right:0}
+
+/* Page furniture */
+.folio{position:absolute;z-index:2;bottom:calc(var(--u)*20);left:var(--m);right:var(--m);display:flex;justify-content:space-between;font-size:calc(var(--u)*11.5);line-height:1.2}
+.back .folio{flex-direction:row}
+.front .folio{flex-direction:row-reverse}
+.folio b{font-weight:700}
+.mag{background:var(--magenta);color:#fff}.blush{background:var(--blush)}.ink{background:var(--ink);color:#fff}
+.crane{background:var(--crane)}.leafy{background:var(--leaf)}
+.end{justify-content:flex-end}.between{justify-content:space-between}
+.push{margin-top:auto;padding-top:calc(var(--u)*18)}
+.folio.onpic{left:0;right:0;bottom:0;padding:calc(var(--u)*40) var(--m) calc(var(--u)*20);color:#fff;background:linear-gradient(#11111100,#111111cc 70%)}
+.bookart{z-index:0}.bookart~*{position:relative;z-index:1}.bookart~.folio{position:absolute}
+
+/* Type */
+h1,h2,h3{font-family:var(--serif);font-weight:700;text-wrap:balance}
+h2.t{font-size:calc(var(--u)*var(--s,96));line-height:.92;letter-spacing:-.025em}
+.t em{font-weight:700;color:var(--magenta)}
+.mag .t em,.ink .t em{color:var(--petal)}
+h2{font-size:calc(var(--u)*var(--s,36));line-height:1.06}
+h3{font-size:calc(var(--u)*var(--s,19));line-height:1.15}
+.k{font-size:calc(var(--u)*14);font-weight:500;line-height:1.4;color:var(--magenta);margin-bottom:calc(var(--u)*8)}
+.ink .k{color:var(--petal)}
+.mag .k{color:#fff}
+.ground{color:var(--ink)!important}
+.b>*+*{margin-top:calc(var(--u)*10)}
+.b p{font-size:calc(var(--u)*var(--t,14.5));line-height:1.55;text-wrap:pretty}
+.dek{font:400 calc(var(--u)*var(--t,19)*.95)/1.52 var(--sans);text-wrap:pretty}
+.q{font:italic 400 calc(var(--u)*var(--s,29))/1.2 var(--serif);color:var(--magenta);text-wrap:balance}
+.ink .q{color:var(--petal)}
+.mag .q{color:#fff}
+.q small{display:block;font:500 calc(var(--u)*13)/1.4 var(--sans);margin-top:calc(var(--u)*10)}
+.cap{font-size:calc(var(--u)*11.5);line-height:1.4;margin-top:calc(var(--u)*7)}
+.cap b{font-family:var(--serif);font-size:1.12em}
+.gap{margin-top:calc(var(--u)*var(--g,20))}
+.facts li{display:grid;grid-template-columns:calc(var(--u)*92) 1fr;gap:calc(var(--u)*12);padding-block:calc(var(--u)*5);border-top:1px solid color-mix(in srgb,currentColor 30%,transparent);font-size:calc(var(--u)*12.5);line-height:1.4}
+.facts li>:last-child{font-weight:500}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*22)}
+
+/* Pictures */
+.bleed{padding:0}
+.bleed>.pic{position:absolute;inset:0}
+.pic{position:relative;overflow:hidden;background:var(--hold,#ddd)}
+.pic>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--p,50% 50%)}
+.pic.cut>img{inset:auto;object-fit:fill;width:var(--iw);height:var(--ih);left:var(--il);top:var(--it)}
+.top-bleed{margin:calc(var(--m)*-1) calc(var(--m)*-1) calc(var(--u)*24)}
+.bottom-bleed{margin:auto calc(var(--m)*-1) calc(var(--u)*-56)}
+.zoom>img{transform:scale(1.045)}
+.halfl>img{width:200%}
+.halfr>img{width:200%;left:-100%}
+.over{position:relative;z-index:1;color:#fff}
+.shade::before{content:"";position:absolute;inset:auto 0 0;height:62%;z-index:1;background:linear-gradient(#11111100,#111111d9 78%)}
+
+/* Poster layout: centred on white, one huge title, facts in spaced capitals */
+.sc{font:400 calc(var(--u)*12.5)/1.75 var(--serif);letter-spacing:.26em;text-transform:uppercase;margin-right:-.26em}
+.sc.strong{font-weight:700}
+.poster{text-align:center;align-items:center}
+.poster .t{color:var(--magenta);line-height:.88;letter-spacing:-.04em;margin-top:calc(var(--u)*14)}
+.poster .sub{font:italic 700 calc(var(--u)*46)/1.02 var(--serif);letter-spacing:-.025em;margin-top:calc(var(--u)*14)}
+.when{margin-top:calc(var(--u)*26)}
+.flat.poster .when{margin-top:0}
+.when .strong{font-size:calc(var(--u)*15.5);color:var(--magenta)}
+.who{margin-top:auto;padding-top:calc(var(--u)*18);font-size:calc(var(--u)*14);line-height:1.55;max-width:calc(var(--u)*420);text-wrap:balance}
+.events{margin-top:auto}
+.events li{border-top:1px solid #dcb9c8;padding-block:calc(var(--u)*11)}
+.events a{display:block;text-decoration:none}
+.events .strong{font-size:calc(var(--u)*12)}
+.events h3{font-size:calc(var(--u)*23.5);line-height:1.06;letter-spacing:-.025em;color:var(--magenta);margin-block:calc(var(--u)*4) calc(var(--u)*6)}
+.events a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.ev{font-size:calc(var(--u)*13);line-height:1.5}
+
+/* We Bleed keeps the red of its own poster */
+.wb .t,.wb .strong,.wb .k,.wb .q,.events .wb h3{color:var(--red)}
+.poster.wb .t{line-height:.84;margin-top:calc(var(--u)*20)}
+.drop{width:calc(var(--u)*30);height:calc(var(--u)*90);margin:calc(var(--u)*-22) 0 calc(var(--u)*16) calc(var(--u)*24);fill:var(--red);flex:none}
+.sc.big{font-size:calc(var(--u)*16)}
+.red{background:var(--red);color:#fff}
+.shout{font:italic 400 calc(var(--u)*68)/1.08 var(--serif);letter-spacing:-.02em;margin-top:auto;text-wrap:balance;hyphens:manual}
+.roll{columns:2;column-gap:calc(var(--u)*26)}
+.roll li{font:700 calc(var(--u)*18)/1.25 var(--serif);padding-block:calc(var(--u)*2.4);border-top:1px solid #dcb9c8;break-inside:avoid}
+.shots .cap{margin:calc(var(--u)*7) 0 calc(var(--u)*13)}
+.scroll .shots .pic{height:auto!important;aspect-ratio:16/9}
+.scroll .halfwrap-r>.folio.onpic{position:static;background:none;color:inherit;padding:calc(var(--u)*12) 0 0}
+/* Cover */
+.cover{padding:calc(var(--u)*22) 0 0;text-align:center}
+.mast{font:700 calc(var(--u)*68)/.92 var(--serif);letter-spacing:-.035em;white-space:nowrap}
+.mast span{display:block}
+.mast em{color:var(--pink)}
+.cover>.sc{margin-block:calc(var(--u)*10) calc(var(--u)*12)}
+.cover .pic{flex:1}
+.cover .cap{padding-inline:var(--m)}
+.lines{padding:calc(var(--u)*14) calc(var(--u)*24) calc(var(--u)*20)}
+.lines ul{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*10);margin-top:calc(var(--u)*5)}
+.lines b{display:block;font:700 calc(var(--u)*19.5)/1.2 var(--serif);color:var(--magenta);white-space:nowrap}
+.lines li span{font-size:calc(var(--u)*12.5);font-weight:500}
+.lead b{font-size:calc(var(--u)*46);line-height:1;color:var(--red);letter-spacing:-.03em;margin-top:calc(var(--u)*2)}
+.lead span{display:block;font-size:calc(var(--u)*12.5);font-weight:500;line-height:1.45;margin:calc(var(--u)*5) 0 calc(var(--u)*11)}
+.lines .lead+ul{border-top:1px solid #c9c9c9;padding-top:calc(var(--u)*9)}
+.also{font-size:calc(var(--u)*12);line-height:1.6;margin-top:calc(var(--u)*11);padding-top:calc(var(--u)*9);border-top:1px solid #c9c9c9}
+.also span{font-weight:700}
+
+/* Contents */
+.toc{margin-top:auto}
+.toc a{transition:color .2s;display:grid;grid-template-columns:calc(var(--u)*50) 1fr;align-items:baseline;padding-block:calc(var(--u)*2.5) calc(var(--u)*4);border-top:1px solid #c9c9c9;text-decoration:none}
+.toc li:last-child a{border-bottom:1px solid #c9c9c9}
+.toc i{font:700 calc(var(--u)*23)/1 var(--serif);color:var(--magenta)}
+.toc b{display:block;font:700 calc(var(--u)*17)/1.2 var(--serif)}
+.toc a>span{display:grid;grid-template-columns:calc(var(--u)*140) 1fr;gap:calc(var(--u)*10);align-items:baseline}
+.toc span span{font-size:calc(var(--u)*11.5);line-height:1.38;display:block}
+dialog .toc a>span{display:block}dialog .toc span span{font-size:14px}
+.toc a:hover b{text-decoration:underline;text-underline-offset:4px}
+
+/* Small galleries */
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*18) calc(var(--u)*24)}
+.wall .pic{height:calc(var(--u)*var(--h,150));background:none}
+.wall .facts li{grid-template-columns:calc(var(--u)*58) 1fr}
+.wall .fit{display:flex;align-items:flex-end;height:calc(var(--u)*var(--h,150))}
+.wall .fit .pic{height:auto;max-height:100%}
+.wall h3{margin-top:calc(var(--u)*8)}
+.wall p{font-size:calc(var(--u)*12.5);line-height:1.42;margin-top:calc(var(--u)*4)}
+.rowart{display:grid;grid-template-columns:calc(var(--u)*170) 1fr;gap:calc(var(--u)*20);align-items:center}
+.rowart+.rowart{margin-top:calc(var(--u)*18)}
+.rowart .pic{height:calc(var(--u)*166)}
+.rowart p{font-size:calc(var(--u)*12.8);line-height:1.45;margin-top:calc(var(--u)*5)}
+.strip{display:grid;grid-template-columns:1fr 1fr;margin:calc(var(--m)*-1) calc(var(--m)*-1) calc(var(--u)*22)}
+.strip .pic{height:calc(var(--u)*172)}
+.strip p{font-size:calc(var(--u)*12);line-height:1.4;padding:calc(var(--u)*8) calc(var(--u)*14) 0}
+.strip p b{display:block;font:700 calc(var(--u)*16)/1.3 var(--serif)}
+.back .strip li:first-child p{padding-left:var(--m)}
+.front .strip li:last-child p{padding-right:var(--m)}
+.flav li{font:700 calc(var(--u)*37)/1.09 var(--serif);letter-spacing:-.015em}
+.flav li:nth-child(even){font-style:italic;color:var(--petal)}
+.btns{display:flex;flex-wrap:wrap;gap:calc(var(--u)*10)}
+.btns a{display:inline-flex;align-items:center;min-height:calc(var(--u)*44);padding:0 calc(var(--u)*20);background:#fff;color:var(--ink);font-size:calc(var(--u)*14.5);font-weight:500;text-decoration:none}
+.btns a+a{background:none;color:#fff;box-shadow:inset 0 0 0 1px #fff}
+.btns a:hover{background:var(--ink);color:#fff}
+
+/* Contents drawer */
+dialog{margin:0 0 0 auto;width:min(420px,100vw);height:100dvh;max-height:none;border:0;padding:20px 26px;background:#fff;color:var(--ink);--u:1px}
+dialog::backdrop{background:#2b0d1c80}
+dialog .shut{float:right;min-height:44px;font-weight:500}
+dialog h2{font-size:34px;margin-bottom:18px}
+
+/* Scroll view: phones, and anyone who prefers larger text */
+body.scroll{overflow:auto;background:#fff}
+.scroll .stage{position:static;display:block;place-items:normal;padding-top:var(--bar);overflow:visible}
+.scroll .book{width:auto;height:auto;max-width:720px;margin-inline:auto;perspective:none;transform:none}
+.scroll .leaf{display:contents}
+.scroll .page{--pw:min(100vw,720px);--u:calc(var(--pw)/460);--m:max(calc(var(--u)*30),20px);position:relative;inset:auto;transform:none;backface-visibility:visible;box-shadow:none;height:auto;padding:var(--m) var(--m) calc(var(--m) + 34px);scroll-margin-top:var(--bar)}
+.scroll .page::after{display:none}
+.scroll .turn,.scroll .where input{display:none}
+.scroll .bleed{padding:0;aspect-ratio:4/5}
+.scroll .halfwrap-r .halfr{display:none}
+.scroll .halfwrap-l{aspect-ratio:auto;padding:0;display:block}
+.scroll .halfwrap-l .halfl{position:relative;inset:auto;height:auto;aspect-ratio:1.6}
+.scroll .halfwrap-l .halfl>img{width:100%}
+.scroll .halfwrap-l>.over,.scroll .halfwrap-l>.flat{position:static!important;padding:var(--m) var(--m) 0;width:auto!important}
+.scroll .halfwrap-l>div:last-of-type:not(:nth-of-type(2)){padding-bottom:var(--m)}
+.scroll .halfwrap-r{aspect-ratio:auto;padding:0 var(--m) calc(var(--m) + 34px);display:block}
+.scroll .halfwrap-r>.over,.scroll .halfwrap-r>.flat{position:static!important;width:auto!important;padding:calc(var(--u)*12) 0 0}
+.scroll .wall .facts li{grid-template-columns:82px 1fr}
+.scroll .halfwrap-l .folio{display:none}
+.scroll .halfwrap-l::before,.scroll .halfwrap-r::before{display:none}
+.scroll .push,.scroll .toc{margin-top:calc(var(--u)*28)}
+.scroll .bottom-bleed{margin-top:calc(var(--u)*28);margin-bottom:calc((var(--m) + 34px)*-1)}
+.scroll .toc a>span{display:block}
+.scroll .b p,.scroll .rowart p,.scroll .wall p,.scroll .strip p,.scroll .toc span span{font-size:max(calc(var(--u)*14.5),16px);line-height:1.55}
+.scroll .cap,.scroll .facts li,.scroll .k,.scroll .folio{font-size:max(calc(var(--u)*12),14px)}
+.scroll .dek{font-size:max(calc(var(--u)*19),19px)}
+.scroll .cover{height:auto;padding:calc(var(--u)*16) 0 0}
+.scroll .cover .mast{font-size:calc(var(--u)*58)}
+.scroll .cover .pic{flex:none;height:calc(var(--u)*330)}
+.scroll .lines{padding:16px var(--m) 22px}
+.scroll .lines b{font-size:max(calc(var(--u)*19),16px);white-space:normal}
+.scroll .lines li span,.scroll .also{font-size:max(calc(var(--u)*12),13px)}
+.scroll .sc{font-size:max(calc(var(--u)*12),12px);letter-spacing:.2em;margin-right:-.2em}
+.scroll .when .strong{font-size:max(calc(var(--u)*14),14px)}
+.scroll .ev,.scroll .who{font-size:16px}
+.scroll .events{margin-top:20px}.scroll .events h3{font-size:max(calc(var(--u)*28),23px)}
+.scroll .poster .sub{padding-bottom:.22em}.scroll .lines li span,.scroll .also{text-wrap:balance}.scroll .lines li span{display:block}
+.scroll .poster .t:not(.h1l){font-size:calc(var(--u)*min(var(--s),112)*.86)}
+.scroll .lines .lead b{font-size:calc(var(--u)*44)}
+.scroll .lead span{font-size:14px}
+.scroll .sc.big{font-size:max(calc(var(--u)*14),14px)}
+.scroll .poster.wb .t{font-size:calc(var(--u)*140)}
+.scroll .shout{font-size:calc(var(--u)*58);margin-top:0}
+.scroll .roll li{font-size:16px;padding-block:6px}
+.scroll .empty{min-height:calc(var(--u)*420)}
+.scroll h3{font-size:max(calc(var(--u)*var(--s,20)),21px)}.scroll .toc b,.scroll .strip p b{font-size:max(calc(var(--u)*17),18px)}
+.scroll .page>div[style^="margin:auto"]{max-width:100%}.scroll .btns a{font-size:max(calc(var(--u)*14),16px);min-height:48px}.scroll .q small{font-size:14px}
+.scroll .strip li p{padding-inline:var(--m) 10px!important}
+@media(max-width:820px){
+  #mode,#full,.logo span{display:none}
+  .where output{min-width:0;font-size:14px}.logo{font-size:18px}
+  .scroll .wall.one,.scroll .cols2.one{grid-template-columns:1fr}
+  .scroll .rowart{grid-template-columns:1fr!important;gap:12px}
+  .scroll .wall.one{gap:32px 0!important}.scroll .wall.one+.wall{margin-top:32px}
+  .scroll .wall .fit{height:auto}.scroll .wall .fit .pic{width:100%!important}
+  .scroll .rowart .pic{height:calc(var(--u)*270)}
+  .scroll .h1l{--s:74!important}
+}
+@media(max-width:1080px){.bar .pdf{display:none}}
+
+@page{size:8in 10in;margin:0}
+@media print{
+  body,body.scroll{overflow:visible;background:none}
+  .bar,.turn,dialog{display:none!important}
+  .stage{position:static;display:block;place-items:normal;padding:0;overflow:visible}
+  .book{width:auto;height:auto;perspective:none;transform:none!important}
+  .leaf{display:contents!important;visibility:visible!important}
+  .page{--pw:8in;position:relative;inset:auto;width:8in;height:10in;transform:none;backface-visibility:visible;box-shadow:none;break-after:page;break-inside:avoid;visibility:visible;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page::after{display:none}
+  .page:last-child{break-after:auto}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.hc{background:#fff}.hcl,.hcr{position:absolute!important;top:0;width:calc(var(--pw)*2)!important;height:100%;aspect-ratio:auto!important}
+.hcl{left:0!important}.hcr{left:calc(var(--pw)*-1)!important}
+.scroll .hcl{position:relative!important;width:100%!important;height:auto;aspect-ratio:1.6!important}.scroll .halfwrap-r .hcr{display:none}
+.scroll .only{display:none}
+.scroll .bk-l,.scroll .bk-r{padding-top:var(--m)}
+.scroll .bk-l .bookart{position:relative!important;left:0!important;top:0!important;width:100%!important;height:auto!important;aspect-ratio:1.5}
+.scroll .bk-r .bookart{display:none}
+.scroll .bk-r .push{margin-top:0}
+.scroll .halfwrap-r .cap{margin-top:14px}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Magazine reader">
+  <a class="logo" href="index.html">Cosmopolitan <em>Art</em><span> Magazine</span></a>
+  <button id="toc" type="button">Contents</button>
+  <div class="where"><input type="range" min="0" max="30" value="0" aria-label="Go to page"><output aria-live="polite">Page 1 of 60</output></div>
+  <button id="mode" type="button">Scroll view</button>
+  <button id="full" type="button">Full screen</button>
+  <a class="pdf" href="issue-01-magazine.pdf" download>Save as PDF</a>
+</nav>
+<button class="turn" id="prev" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 4 7 12l8 8"/></svg></button>
+<button class="turn" id="next" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 4 8 8-8 8"/></svg></button>
+<main class="stage"><div class="book still start">
+<div class="leaf">
+<section class="page front cover" id="page-1" aria-label="Page 1, Cover"><h1 id="cover" class="mast"><span>Cosmopolitan</span> <span><em>Art</em> Magazine</span></h1><p class="sc">Issue 01 · December 2026</p><div class="pic zoom" style="--p:50% 9%;--hold:#fdd25f"><img data-src="light/1000023880.webp" alt="Figure with Birds by Saqiba Suleman: a seated figure in a lime dress among cranes" decoding="async"></div><p class="cap">On the cover: <b>Figure with Birds</b>, Saqiba Suleman</p>
+<div class="lines"><p class="sc">Exhibitions in review</p><p class="lead"><b>We Bleed</b><span>Lahore’s first menstrual awareness exhibition<br>December 8 to 19 · DOT, Lahore</span></p><ul><li><b>Fugitive Bodies</b><span>May 20 to June 25</span></li><li><b>Ummeed e Bahar</b><span>Opened June 12</span></li><li><b>Muted Dialogues</b><span>June 12 to 20</span></li></ul><p class="also"><span>Artists</span> Rashid Rana, Saba Haroon, Ramzan Jafri, Saqiba Suleman<br><span>Food and culture</span> ATALVI Gelato, Gadrung</p></div></section>
+<section class="page back mag" id="page-2" aria-label="Page 2, Issue 01"><p class="k">About Issue 01</p><h2 class="t" style="--s:84">A New Creative Archive</h2><div class="b push" style="--t:15.5"><p>The inaugural issue of Cosmopolitan Art Magazine Pakistan marks the beginning of a platform dedicated to documenting Pakistan’s evolving creative landscape. From leading contemporary artists and emerging voices to exhibitions, food culture, architecture and design, Issue 01 brings together stories that deserve to be preserved and shared.</p><p>This issue is built as both a digital experience and a future printed collectible for artists, readers, galleries, universities and creative communities across Pakistan.</p></div><p class="cap gap" style="--g:26">On the cover: <b>Figure with Birds</b>, Saqiba Suleman</p><p class="folio"><b>2</b><span>Issue 01</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front " id="page-3" aria-label="Page 3, Contents"><h2 style="--s:44">In this issue</h2><ol class="toc"><li><a href="#page-4" data-go="4"><i>4</i><span><b>Rashid Rana</b><span>A special feature on one of the leading contemporary artists from South Asia today.</span></span></a></li><li><a href="#page-5" data-go="5"><i>5</i><span><b>Exhibitions</b><span>Dates, venues and every artist</span></span></a></li><li><a href="#page-6" data-go="6"><i>6</i><span><b>Saba Haroon</b><span>Origami · Mixed Media · Lahore, Pakistan</span></span></a></li><li><a href="#page-10" data-go="10"><i>10</i><span><b>Ramzan Jafri</b><span>Miniature Painting · Contemporary Book Art · NCA Lahore</span></span></a></li><li><a href="#page-12" data-go="12"><i>12</i><span><b>Saqiba Suleman</b><span>Figurative Painting · Floral Symbolism · Magical Realism</span></span></a></li><li><a href="#page-16" data-go="16"><i>16</i><span><b>We Bleed</b><span>Lahore’s first menstrual awareness exhibition</span></span></a></li><li><a href="#page-24" data-go="24"><i>24</i><span><b>Fugitive Bodies</b><span>A powerful exhibition on memory, movement, archives, migration, identity and belonging.</span></span></a></li><li><a href="#page-32" data-go="32"><i>32</i><span><b>Ummeed e Bahar</b><span>A thoughtfully curated show exploring hope, landscape, memory and renewal.</span></span></a></li><li><a href="#page-38" data-go="38"><i>38</i><span><b>Muted Dialogues</b><span>A contemplative exhibition exploring silence, restraint and the expressive power of minimal form.</span></span></a></li><li><a href="#page-44" data-go="44"><i>44</i><span><b>ATALVI Gelato</b><span>A handcrafted Italian gelato experience in Lahore, built around real flavour and craft.</span></span></a></li><li><a href="#page-52" data-go="52"><i>52</i><span><b>Gadrung</b><span>A Hyderabad Deccani restaurant story rooted in heritage, memory and authentic flavour.</span></span></a></li><li><a href="#page-59" data-go="59"><i>59</i><span><b>Your Story</b><span>Become part of our next issue</span></span></a></li></ol><p class="folio"><b>3</b><span>Contents</span></p></section>
+<section class="page back poster" id="page-4" aria-label="Page 4, Rashid Rana"><p class="sc">Featured artist</p><h2 class="t" style="--s:138">Rashid<br>Rana</h2><p class="dek gap" style="--g:18;--t:19;max-width:calc(var(--u)*400)">A special feature on one of the leading contemporary artists from South Asia today.</p><div class="b push" style="--t:14.5;max-width:calc(var(--u)*430)"><p>One of the leading artists of his generation in South Asia, Rashid Rana is internationally recognised for a multidisciplinary practice spanning photography, painting, sculpture, video and digital media. His innovative work explores dualities, paradoxes and parallel realities.</p></div><p class="q gap" style="--s:19.5;--g:12;max-width:calc(var(--u)*430)">Known for a multidisciplinary practice spanning digital work, painting, stainless-steel sculpture, video installation, photo-sculpture and photo mosaics</p><p class="folio"><b>4</b><span>Rashid Rana</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front blush" id="page-5" aria-label="Page 5, Exhibitions in review"><h2 style="--s:40">Exhibitions in review</h2><ul class="events"><li class="wb"><a href="#page-16" data-go="16"><p class="sc strong">December 8 to 19, 2026</p><h3>We Bleed</h3><p class="ev"><b>DOT, DHA Phase 4, Lahore</b>. Curated by Mahaa Ashraf</p><p class="ev">34 artists, listed on page 21</p></a></li><li><a href="#page-24" data-go="24"><p class="sc strong">May 20 to June 25, 2026</p><h3>Fugitive Bodies, Speculative Borderlands</h3><p class="ev"><b>an[other]space Olomopolo, Lahore</b>. Curated by Abdullah Qureshi</p><p class="ev">Tamara Al-Mashouk, Sara Khan, Syowia Kyambi, Sandeep Johal, Risham Hosain Syed</p></a></li><li><a href="#page-32" data-go="32"><p class="sc strong">Opened Friday, June 12, 2026</p><h3>Ummeed e Bahar</h3><p class="ev"><b>Taseer Art Gallery, Lahore</b>. Curated by Irfan Hasan</p><p class="ev">Irfan Channa, Kaleem Khan, Nasir Shehzad, Rabbia Khalid Khan, Raja Najam ul Hassan, Sajjad Nawaz, Yawar Abbas</p></a></li><li><a href="#page-38" data-go="38"><p class="sc strong">June 12 to 20, 2026</p><h3>Muted Dialogues</h3><p class="ev"><b>Ejaz Art Gallery, Lahore</b></p><p class="ev">Arif Hussain Khokhar, Bazil Habib, Faheem Abbas, Faizan Riedinger, Noshad Batoti, Sabir Ali Talpur, Sajid Ali, Sara Riaz Khan</p></a></li></ul><p class="folio"><b>5</b><span>Exhibitions in review</span></p></section>
+<section class="page back crane bleed halfwrap-l" id="page-6" aria-label="Page 6, Saba Haroon"><div class="pic halfl" style="--p:50% 30%;--hold:#c4c2c7"><img data-src="light/ujs1473.webp" alt="Flight Formation by Saba Haroon: hundreds of red origami cranes in flight" decoding="async"></div><div class="flat" style="position:absolute;left:calc(var(--u)*46);top:calc(var(--u)*44);width:calc(var(--u)*480)"><p class="k ground">Origami · Mixed Media · Lahore, Pakistan</p><h2 class="t h1l" style="--s:80;white-space:nowrap">Saba <em>Haroon</em></h2></div><div class="flat" style="position:absolute;left:calc(var(--u)*46);width:calc(var(--u)*296);bottom:calc(var(--u)*30)"><p class="dek" style="--t:15.6">Guided by Wabi-Sabi — the beauty of impermanence and imperfection — Saba Haroon folds origami cranes as quiet extensions of herself, creating meditative installations inspired by healing, transformation, and memory.</p><p class="cap"><b>Flight Formation</b>, Saba Haroon</p></div></section>
+</div>
+<div class="leaf">
+<section class="page front crane bleed halfwrap-r only" id="page-7" aria-label="Page 7, Saba Haroon, Flight Formation"><div class="pic halfr" style="--p:50% 30%;--hold:#c4c2c7"><img data-src="light/ujs1473.webp" alt="" decoding="async"></div></section>
+<section class="page back " id="page-8" aria-label="Page 8, Saba Haroon"><div class="rowart" style="grid-template-columns:calc(var(--u)*214) 1fr"><div class="pic " style="height:calc(var(--u)*182);--p:62% 0"><img data-src="saba-haroon-portrait.jpg.png" alt="Portrait of Saba Haroon" decoding="async"></div><div><h2 style="--s:34">About Saba</h2><ul class="facts gap" style="--g:16"><li><span>Exhibitions</span><span>23+</span></li><li><span>Years active</span><span>17+</span></li><li><span>International</span><span>1 show</span></li></ul></div></div>
+<div class="b gap" style="--g:12"><p>Born and raised in Jeddah, Saudi Arabia, Saba Haroon grew up surrounded by layered cultural aesthetics and architecture that deeply influenced her artistic language and emotional sensitivity toward form.</p><p>After moving to Pakistan, she pursued Fine Arts at the University of Punjab and later Interior Design at NCA, refining her approach toward installation art, spatial storytelling, and meditative visual expression.</p><p>Her work draws from Japanese philosophy and symbolism, particularly Wabi-Sabi and the ancient legend of origami cranes representing healing, wishes, peace, and transformation.</p></div><ul class="facts push"><li><span>2024</span><span>Convergence, Lahore Biennale</span></li><li><span>2023</span><span>World Art Dubai</span></li><li><span>2021</span><span>Letters to Pakistan, ArtSoch Gallery</span></li><li><span>2020</span><span>Meraki, Art Chowk Gallery Karachi</span></li><li><span>2019</span><span>Pakistan at 100, World Bank Islamabad</span></li></ul><p class="folio"><b>8</b><span>Saba Haroon</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front " id="page-9" aria-label="Page 9, Saba Haroon"><div style="background:#d0ced0;position:absolute;inset:0"></div><div style="position:relative"><blockquote class="q ground" style="--s:44">“Each fold becomes a silent conversation between fragility and resilience.”<small>Saba Haroon</small></blockquote></div><div class="pic bottom-bleed" style="aspect-ratio:1.275;--hold:#d0ced0"><img data-src="light/ujs1509.webp" alt="Vortex by Saba Haroon: red and black origami cranes spiralling round an empty centre" decoding="async"></div><p class="folio"><b>9</b><span>Vortex, Saba Haroon</span></p></section>
+<section class="page back leafy bk-l" id="page-10" aria-label="Page 10, Ramzan Jafri"><div class="pic bookart" style="position:absolute;top:calc(var(--u)*4);width:calc(var(--u)*720);height:calc(var(--u)*400);left:calc(var(--u)*198.5);--hold:#feffdf"><img data-src="ramzan-jafri-artwork-1.jpg" alt="The Poetry of Love by Ramzan Jafri: an illuminated red and green book cover opened flat" decoding="async"></div><div class="push"><p class="k">Miniature Painting · Contemporary Book Art · NCA Lahore</p><h2 class="t h1l" style="--s:75">Ramzan <em>Jafri</em></h2><p class="dek gap" style="--g:14;--t:15.2">Ramzan Jafri is a contemporary Pakistani artist whose practice bridges Mughal miniature traditions with contemporary visual storytelling. Through illuminated book structures, symbolic imagery, and deeply reflective compositions, his work explores memory, devotion, artistic inheritance, and the timeless relationship between knowledge and creativity.</p></div><p class="folio"><b>10</b><span>Ramzan Jafri</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front leafy bk-r" id="page-11" aria-label="Page 11, The Poetry of Love"><div class="pic bookart" style="position:absolute;top:calc(var(--u)*4);width:calc(var(--u)*720);height:calc(var(--u)*400);left:calc(var(--u)*-361.5);--hold:#feffdf"><img data-src="ramzan-jafri-artwork-1.jpg" alt="" decoding="async"></div><div class="push"><div class="b" style="--t:12.1"><p>Created on a sculptural book cover, The Poetry of Love brings together tradition, artistic devotion, and contemporary reflection. The work features Ramzan Jafri alongside Abul Hasan — the legendary Mughal miniature painter — creating a visual dialogue between historical mastery and present-day artistic practice.</p><p>The illuminated spine references traditional manuscript embellishment, connecting the piece to the aesthetics of historical Islamic book art. Through self-portraiture, symbolism, and intricate craftsmanship, the work reflects on the perseverance, discipline, and emotional labor embedded within every artist’s journey.</p><p>The piece ultimately becomes a meditation on memory, artistic inheritance, and the enduring spiritual connection between artist and art across generations.</p></div><p class="cap" style="margin-top:calc(var(--u)*10)"><b>The Poetry of Love</b>, Ramzan Jafri. Shown in Kitab Ghar (House of Books), NCA Lahore 150th Anniversary Exhibition, 2026. Curated by Venetia Porter</p></div><p class="folio"><b>11</b><span>The Poetry of Love</span></p></section>
+<section class="page back bleed" id="page-12" aria-label="Page 12, Saqiba Suleman, Patterned Memory"><div class="pic "><img data-src="light/1000030226.webp" alt="Patterned Memory by Saqiba Suleman: a figure bent over a striped corner against a dark floral ground" decoding="async"></div><p class="folio onpic"><b>12</b><span>Patterned Memory, Saqiba Suleman</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front mag" id="page-13" aria-label="Page 13, Saqiba Suleman"><p class="k">Cover artist</p><h2 class="t h1l" style="--s:104">Saqiba<br><em>Suleman</em></h2><p class="dek gap" style="--g:26">Saqiba Suleman is a contemporary Pakistani artist whose practice explores the delicate balance between the human figure and richly adorned floral backgrounds. Working primarily in oil and acrylic on canvas, her visual language transforms everyday imagery into poetic spaces of memory, beauty, and magical realism.</p><div class="cols2 push" style="grid-template-columns:1fr calc(var(--u)*176);align-items:end"><p class="cap" style="align-self:start">Opposite: <b>Patterned Memory</b>, contemporary figurative work</p><div class="pic " style="height:calc(var(--u)*160);--p:50% 15%"><img data-src="saqiba-suleman-portrait.jpg" alt="Portrait of Saqiba Suleman" decoding="async"></div></div><p class="folio"><b>13</b><span>Saqiba Suleman</span></p></section>
+<section class="page back " id="page-14" aria-label="Page 14, Saqiba Suleman"><h2>About Saqiba</h2><div class="b gap" style="--g:14;--t:13.6"><p class="first">Saqiba Suleman was born in 1984 and raised in Hasilpur, Punjab. She completed her Master's Degree in Fine Arts from the College of Art &amp; Design, Punjab University in 2005 and graduated with a Gold Medal.</p><p>Over the years, she has presented three solo exhibitions and participated in numerous group exhibitions across Pakistan, Dubai, and London. Her work is mostly created in oil and acrylic on canvas, with a signature practice rooted in figurative poses and strong floral visual effects.</p><p>Her paintings explore the pleasure of seeing, sensory awareness, and the relationship between painted bodies, floral environments, patterns, and emotional memory.</p></div><div class="push"><h2 style="--s:27">Artist Statement</h2><div class="b gap" style="--g:12;--t:13.6"><p>My influences come from my sensory instincts — primarily touch and sight. Through these experiences, I have developed a fascination with patterns, textures, and floral backgrounds.</p><p>For me, painting is about the pleasure of seeing and becoming aware of the world around me while discovering an alchemy between paint, subject, and moment.</p><p>My work focuses on the interesting juxtaposition of figures and floral patterns, creating visual spaces where human presence, nature, ornamentation, and imagination coexist.</p></div></div><p class="folio"><b>14</b><span>Saqiba Suleman</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front blush" id="page-15" aria-label="Page 15, Saqiba Suleman"><blockquote class="q" style="--s:27">“When a delicate balance between the human figure and adorned backgrounds is achieved, ordinary imagery transforms into magical realism.”</blockquote><div class="cols2 push" style="gap:calc(var(--u)*18)"><div><div class="pic " style="height:calc(var(--u)*396)"><img data-src="light/1000023879.webp" alt="Floral Crane by Saqiba Suleman" decoding="async"></div><p class="cap"><b>Floral Crane</b>, Saqiba Suleman, oil and acrylic on canvas</p></div><div><div class="pic " style="height:calc(var(--u)*396);--p:50% 0"><img data-src="light/1000023881.webp" alt="Floral Presence by Saqiba Suleman" decoding="async"></div><p class="cap"><b>Floral Presence</b>, Saqiba Suleman, oil and acrylic on canvas</p></div></div><p class="folio"><b>15</b><span>Saqiba Suleman</span></p></section>
+<section class="page back poster wb" id="page-16" aria-label="Page 16, We Bleed"><p class="sc">Cosmopolitan Art Magazine<br>and Mahwari Justice present</p><h2 class="t" style="--s:176">We<br>Bleed</h2><svg class="drop" viewBox="0 0 40 120" aria-hidden="true"><path d="M20 0C21.5 40 22 58 27 76c4 13 8 20 8 28a15 15 0 0 1-30 0c0-8 4-15 8-28 5-18 5.5-36 7-76Z"/></svg><p class="sc big">Lahore’s first menstrual<br>awareness exhibition</p><div class="when"><p class="sc strong">December 8 to 19, 2026</p><p class="sc">DOT, DHA Phase 4, Lahore</p><p class="sc">Curated by Mahaa Ashraf</p></div><p class="folio"><b>16</b><span>We Bleed</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front red" id="page-17" aria-label="Page 17, We Bleed"><p class="shout">Let’s turn silence into conver­sations and awareness into action.</p><p class="cap push">Cosmopolitan Art Magazine and Mahwari Justice, for We Bleed</p><p class="folio"><b>17</b><span>We Bleed</span></p></section>
+<section class="page back bleed halfwrap-l" id="page-18" aria-label="Page 18, We Bleed, guest speakers"><div class="pic halfl" style="--p:50% 60%;--hold:#1a1a22"><img data-src="we-bleed-talk.jpg" alt="Guest speakers in conversation with a seated audience at We Bleed, DOT, Lahore" decoding="async"></div><p class="folio onpic"><b>18</b><span></span></p></section>
+</div>
+<div class="leaf">
+<section class="page front bleed halfwrap-r" id="page-19" aria-label="Page 19, We Bleed, guest speakers"><div class="pic halfr" style="--p:50% 60%;--hold:#1a1a22"><img data-src="we-bleed-talk.jpg" alt="" decoding="async"></div><p class="folio onpic"><b>19</b><span>Guest speakers in conversation, We Bleed, DOT, Lahore</span></p></section>
+<section class="page back wb" id="page-20" aria-label="Page 20, We Bleed"><p class="k">Exhibition in review</p><h2 style="--s:40">Come for the art. Stay for the cause.</h2><div class="b gap" style="--g:12;--t:14"><p>We Bleed is Lahore’s first menstrual awareness exhibition, presented by Cosmopolitan Art Magazine and Mahwari Justice. It brings together artists, creatives, advocates and voices to raise awareness about women’s health, menstrual health and the importance of breaking societal stigmas.</p><p>Through art, interactive awareness sessions, guest speakers and meaningful conversations, it set out to create a space where women’s health is seen, heard and understood.</p><p>Planned as a one-day event on Tuesday, December 8, the exhibition stayed open until December 19, with 34 artists starting the conversation we’ve stayed quiet about for too long.</p></div><div class="gap" style="--g:14"><blockquote class="q" style="--s:24">Period is not a taboo. Neglecting your health shouldn’t be normal either.</blockquote></div><div class="push"><ul class="facts"><li><span>Speakers</span><span>Amina Wazir, Sarah Gandapur, Maham Syed, Maliha Anees Barry, Leneha Jjunsu, Anum Malik</span></li><li><span>Curator</span><span>Mahaa Ashraf</span></li><li><span>Venue</span><span>DOT, Plaza 237/1, Sector FF, Phase 4, DHA, Lahore</span></li></ul></div><p class="folio"><b>20</b><span>We Bleed</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front blush wb" id="page-21" aria-label="Page 21, We Bleed"><h2 style="--s:48">34 artists</h2><ul class="roll push"><li>Aisha Sohaib Amin</li><li>Alishba Gul</li><li>Aqsa Ijaz</li><li>Eisha Khalid</li><li>Eshal</li><li>Faiza Irfan</li><li>Fajar Ishfaq</li><li>Fasiha Irfan</li><li>Fatima Waqar</li><li>Feroza Amir</li><li>Gullmakai Tareen</li><li>Hadiqa Asad</li><li>Hafsa Inyat</li><li>Haram Tahir</li><li>Hikma Nasir Sethi</li><li>Hira Siddiqui</li><li>Isbah Haider</li><li>Laiba Majeed</li><li>Leneha Junsu</li><li>Maha Shehzad</li><li>Maria Batool</li><li>Mona N. Chaudhry</li><li>Nihan Karim</li><li>Raasti Nafasat</li><li>Saba Asif</li><li>Saba Naqvi</li><li>Saima Mushtaq</li><li>Samar Rizwan</li><li>Saneha Ayub</li><li>Shalezeh</li><li>Tayyba Shahbaz</li><li>Tehreem Talal</li><li>Wajeeha Hussain</li><li>Zahra Aftab</li></ul><p class="folio"><b>21</b><span>We Bleed</span></p></section>
+<section class="page back bleed" id="page-22" aria-label="Page 22, We Bleed, at the exhibition"><div class="pic " style="--p:58% 50%;--hold:#17171c"><img data-src="we-bleed-visitor.jpg" alt="A woman in black beside a framed artwork at We Bleed" decoding="async"></div><p class="folio onpic"><b>22</b><span>At the exhibition, DOT, Lahore</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front wb shots" id="page-23" aria-label="Page 23, We Bleed"><div class="pic " style="height:calc(var(--u)*263);--hold:#222"><img data-src="we-bleed-group.jpg" alt="The group behind We Bleed standing together in front of the artworks" decoding="async"></div><p class="cap">Together at We Bleed, DOT, Lahore, December 2026</p><div class="pic " style="height:calc(var(--u)*263);--hold:#222"><img data-src="we-bleed-stage.jpg" alt="Two women in conversation on stage, in black and white" decoding="async"></div><p class="cap">Women’s health, seen, heard and understood</p><p class="folio"><b>23</b><span>We Bleed</span></p></section>
+<section class="page back poster" id="page-24" aria-label="Page 24, Fugitive Bodies"><p class="sc">Exhibition in review</p><h2 class="t" style="--s:134">Fugitive<br>Bodies,</h2><p class="sub">Speculative<br>Borderlands</p><div class="when"><p class="sc strong">May 20 to June 25, 2026</p><p class="sc">an[other]space Olomopolo, Lahore</p><p class="sc">Curated by Abdullah Qureshi</p></div><p class="who">Tamara Al-Mashouk, Sara Khan, Syowia Kyambi, Sandeep Johal, Risham Hosain Syed</p><p class="folio"><b>24</b><span>Fugitive Bodies</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front bleed" id="page-25" aria-label="Page 25, Fugitive Bodies, installation view"><div class="pic " style="--p:74% 50%;--hold:#222"><img data-src="light/fugitive-bodies-hero.webp" alt="Fugitive Bodies, Speculative Borderlands: green doors open on to a planted courtyard, with a painted bird figure on the wall" decoding="async"></div><p class="folio onpic"><b>25</b><span>Installation view, Olomopolo, Lahore, 2026</span></p></section>
+<section class="page back " id="page-26" aria-label="Page 26, Fugitive Bodies"><p class="k">Exhibition Feature</p><h2>Memory, Movement &amp; Belonging</h2><div class="b gap" style="--g:14;--t:13.8"><p class="first">There are exhibitions that ask you to look, and then there are exhibitions that ask you to stay with what you have seen. <em>Fugitive Bodies, Speculative Borderlands</em> belongs to the second kind.</p><p>Curated by Abdullah Qureshi and presented by <strong>an[other]space Olomopolo</strong>, the exhibition brings together works by Tamara Al-Mashouk, Sara Khan, Syowia Kyambi, Sandeep Johal and Risham Hosain Syed.</p><p>At first glance, the show appears gentle in its visual rhythm. There is space, silence, fabric, water, archival imagery, soft gestures and familiar fragments of place. But the longer one engages with the works, the more the exhibition opens into questions that are urgent, layered and deeply political.</p></div><div class="gap"><blockquote class="q" style="--s:25">“What does it mean to belong to a place that has shifted? What does the body remember when history forgets?”</blockquote></div><div class="b gap" style="--g:16;--t:13.8"><p>The exhibition does not treat the border as a simple line. It approaches the borderland as a lived condition — a place of rupture, but also of imagination; a place of loss, but also of survival.</p></div><p class="folio"><b>26</b><span>Fugitive Bodies</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front ink" id="page-27" aria-label="Page 27, Fugitive Bodies"><p class="k">Curatorial Conversation</p><h2>Borders as Lived Conditions</h2><div class="b gap" style="--g:12;--t:13.6"><p>The exhibition builds on decolonial, feminist and transnational concerns. It reflects on the histories and movements of racialized and migratory subjects while questioning how identity, territory and belonging are often fixed by systems of power.</p><p>What makes the exhibition compelling is that it does not reduce these subjects to pain alone. Instead, it allows space for refusal, tenderness, myth-making, recovery and possibility.</p><p>Through drawing, painting, photography, textiles, video, installation, archival research and fieldwork, the artists create a shared language of resistance and re-imagination.</p></div><div class="gap" style="--g:14;padding-bottom:calc(var(--u)*14)"><ul class="facts"><li><span>Dates</span><span>May 20 to June 25, 2026</span></li><li><span>Curator</span><span>Abdullah Qureshi</span></li><li><span>Venue</span><span>Olomopolo Media, 43-A, Block D, New Muslim Town, Lahore</span></li></ul></div><div class="pic bottom-bleed" style="height:calc(var(--u)*180)"><img data-src="light/borderlands-installation-1.webp" alt="Installation view with hanging textiles and painted glass" decoding="async"></div><p class="folio onpic"><b>27</b><span>Installation view, Fugitive Bodies, 2026</span></p></section>
+<section class="page back " id="page-28" aria-label="Page 28, Fugitive Bodies"><h2 style="--s:52">Five Practices, One Borderland</h2><div class="push"><div class="rowart"><div class="pic "><img data-src="tamara-al-mashouk.jpg" alt="Tamara Al-Mashouk, work in the exhibition" decoding="async"></div><div><h3 style="--s:22">Tamara Al-Mashouk</h3><p>Tamara Al-Mashouk’s work brings the exhibition into the territory of memory, land, water and longing. Her practice explores where memory lives — inside the body, within the land, or in the spaces we build around ourselves.</p><p>Her work reflects on water, soil, memory and the emotional architecture of home.</p></div></div><div class="rowart"><div class="pic " style="--p:72% 50%"><img data-src="light/sara-khan-borderlands.webp" alt="Sara Khan, work in the exhibition" decoding="async"></div><div><h3 style="--s:22">Sara Khan</h3><p>Sara Khan’s work enters the exhibition through magical realism, hybridity and transformation. Working across watercolor, textiles, ceramics and installation, she explores migration, heritage, the feminine experience, motherhood and survival.</p><p>Her works explore migration, femininity, hybridity and the changing forms we take in order to survive.</p></div></div></div><p class="folio"><b>28</b><span>Fugitive Bodies</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front " id="page-29" aria-label="Page 29, Fugitive Bodies"><div class="push"><div class="rowart"><div class="pic "><img data-src="syowia-kyambi.jpg" alt="Syowia Kyambi, work in the exhibition" decoding="async"></div><div><h3 style="--s:22">Syowia Kyambi</h3><p>Syowia Kyambi’s work brings the archive under pressure. Her practice questions who gets remembered, who is erased and how colonial histories continue to shape the present.</p><p>Her work disrupts colonial archives, turning memory into an active site of questioning and resistance.</p></div></div><div class="rowart"><div class="pic " style="--p:50% 20%"><img data-src="sandeep-johal.jpg" alt="Sandeep Johal, work in the exhibition" decoding="async"></div><div><h3 style="--s:22">Sandeep Johal</h3><p>Sandeep Johal’s textile works bring bold visual energy into the exhibition. Through thread, pattern, symbol and colour, her Guardian series creates forms that feel protective, spiritual and alive.</p><p>Her textile works create a language of protection, presence and feminist resistance.</p></div></div><div class="rowart"><div class="pic "><img data-src="light/risham-hosain-syed.webp" alt="Risham Hosain Syed, work in the exhibition" decoding="async"></div><div><h3 style="--s:22">Risham Hosain Syed</h3><p>Risham Hosain Syed’s work brings the exhibition back to Lahore in a direct and powerful way. Her practice looks closely at the city as a place constantly in transition, familiar but unsettled.</p><p>Her work reflects on Lahore as a city in transition, shaped by memory, construction, power and historical residue.</p></div></div></div><p class="folio"><b>29</b><span>Fugitive Bodies</span></p></section>
+<section class="page back blush" id="page-30" aria-label="Page 30, Fugitive Bodies"><div class="pic top-bleed" style="height:calc(var(--u)*352);--p:70% 50%"><img data-src="borderlands-installation-3.jpg" alt="A magenta dress hangs before a pale projected landscape" decoding="async"></div><h2 style="--s:27">an[other]space Olomopolo</h2><div class="b gap" style="--g:10;--t:12.6"><p><strong>an[other]space Olomopolo</strong> is a visual arts initiative dedicated to building a community through exhibitions, research and experimental artistic practices. Its programme explores contemporary visual culture with a particular focus on decolonial thought, feminist practices and critical dialogue.</p><p>The project is led by <strong>Abdullah Qureshi</strong>, assisted by <strong>Samina K. Ansari</strong>, in collaboration with the Olomopolo team. While working closely together, <strong>an[other]space Olomopolo</strong> operates as an independent visual arts initiative.</p><p><strong>Olomopolo</strong>, meanwhile, is a community cultural centre dedicated to participatory performing arts, film and media, creating an interdisciplinary environment where artistic practices can intersect and grow.</p></div><p class="folio"><b>30</b><span>Fugitive Bodies</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front " id="page-31" aria-label="Page 31, Fugitive Bodies"><p class="k">Cosmo Reflection</p><h2>What Stayed With Us</h2><div class="b gap" style="--g:12;--t:13.4"><p>What stayed with us after experiencing <em>Fugitive Bodies, Speculative Borderlands</em> was not just the imagery, but the quiet insistence of its ideas.</p><p>This is an exhibition that reminds us that not everything needs to be resolved to be understood. Sometimes, to sit with uncertainty is itself a form of knowledge.</p><p>There is also a sense of care running through the show — care in how histories are approached, how bodies are represented and how stories are held.</p></div><div class="gap" style="--g:18"><blockquote class="q" style="--s:25">“Borders are not only drawn on maps. They are carried within us — in language, relationships and memory.”</blockquote></div><div class="push"><h2 style="--s:27">A Space of Imagination</h2><div class="b gap" style="--g:10;--t:13.4"><p>The exhibition is significant because it opens a conversation around identity without reducing it to something decorative or simplified. It uses beauty, material, image and space to engage with difficult histories with sensitivity and depth.</p><p>Most importantly, it presents the borderland not only as a site of rupture and violence, but also as a space of imagination, connection and transformative possibility.</p></div></div><p class="folio"><b>31</b><span>Fugitive Bodies</span></p></section>
+<section class="page back bleed halfwrap-l" id="page-32" aria-label="Page 32, Ummeed e Bahar"><div class="pic cut hc hcl " style="aspect-ratio:1.600;--iw:170.65%;--ih:153.58%;--il:-14.16%;--it:-31.01%"><img data-src="11%20-%20Rababa%20Khalid%20Khan%20-%20Factory.jpg" alt="Factory by Rabbia Khalid Khan: pale blue buildings under a wide white sky" decoding="async"></div><div class="flat poster" style="position:absolute;left:calc(var(--u)*46);top:calc(var(--u)*44);width:calc(var(--u)*468)"><p class="sc">Exhibition in review</p><h2 class="t h1l" style="--s:114">Ummeed<br>e Bahar</h2><p class="sub">A Ray of Hope</p></div></section>
+</div>
+<div class="leaf">
+<section class="page front bleed halfwrap-r" id="page-33" aria-label="Page 33, Ummeed e Bahar"><div class="pic cut hc hcr " style="aspect-ratio:1.600;--iw:170.65%;--ih:153.58%;--il:-14.16%;--it:-31.01%"><img data-src="11%20-%20Rababa%20Khalid%20Khan%20-%20Factory.jpg" alt="" decoding="async"></div><div class="flat poster" style="position:absolute;left:calc(var(--u)*46);top:calc(var(--u)*56);width:calc(var(--u)*468)"><div class="when"><p class="sc strong">Opened Friday, June 12, 2026</p><p class="sc">Taseer Art Gallery, Lahore</p><p class="sc">Curated by Irfan Hasan</p></div><p class="dek" style="--t:16.5;margin:calc(var(--u)*16) auto 0;max-width:calc(var(--u)*390)">A thoughtfully curated exhibition exploring hope, landscape, memory, resilience and the evolving relationship between humanity and nature.</p><p class="cap gap" style="--g:12"><b>Factory</b>, Rabbia Khalid Khan, soft pastels on paper</p></div></section>
+<section class="page back " id="page-34" aria-label="Page 34, Ummeed e Bahar"><div class="pic cut top-bleed" style="aspect-ratio:2.350;--iw:143.68%;--ih:189.92%;--il:-4.17%;--it:-48.29%"><img data-src="05%20-%20Kaleem%20Khan%20-%20Landscape%201.jpg" alt="Landscape 1 by Kaleem Khan" decoding="async"></div><h2>Curatorial Note</h2><div class="b gap" style="--g:14"><p class="first">Curated by <strong>Irfan Hasan</strong>, <em>Ummeed e Bahar: A Ray of Hope</em> brings together a sensitive selection of artists whose works move beyond traditional representations of scenery and open a wider conversation around landscape, memory, place and renewal.</p><p>Presented at Taseer Art Gallery, Lahore, the exhibition reflects on nature not only as a visual subject, but as an emotional, cultural and spiritual space. Through different artistic languages, the participating artists explore how landscapes can carry memory, identity, longing and hope.</p><p>The exhibition was very well curated in both concept and work, bringing together artists whose practices approach landscape through drawing, painting, soft pastels, charcoal, oil, graphite and watercolour. Together, their works create a calm yet deeply reflective experience for viewers.</p></div><p class="folio"><b>34</b><span>Landscape 1, Kaleem Khan</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front " id="page-35" aria-label="Page 35, Ummeed e Bahar"><div class="b"><p>The exhibition moves beyond scenery as a decorative subject and instead presents landscape as a living archive. Across the works, land becomes memory, atmosphere becomes emotion, and natural forms become symbols of endurance and transformation.</p><p>From Irfan Channa's quiet graphite landscapes to Rabbia Khalid Khan's soft, almost dissolving urban views, and from Nasir Shehzad's mountainous stillness to Raja Najam ul Hassan's intimate moments of nature, the exhibition creates a dialogue between observation and feeling.</p><p>The idea of “bahar” appears here not only as spring, but as renewal — a state of returning, beginning again, and finding hope within changing terrains.</p></div><div class="gap" style="--g:18"><blockquote class="q" style="--s:22">“Ummeed e Bahar is a quiet return to hope — a reminder that landscape can hold memory, healing, resilience and the possibility of renewal.”</blockquote></div><div class="pic cut bottom-bleed" style="aspect-ratio:2.350;--iw:247.52%;--ih:327.2%;--il:-43.32%;--it:-139.7%"><img data-src="15%20-%20Rana%20Naim%20Ul%20Hassan%20-%20Yellow%20Field.jpg" alt="Yellow Field by Raja Najam ul Hassan" decoding="async"></div><p class="folio onpic"><b>35</b><span>Yellow Field, Raja Najam ul Hassan</span></p></section>
+<section class="page back " id="page-36" aria-label="Page 36, Ummeed e Bahar"><div class="wall one" style="--h:118"><div><div class="fit"><div class="pic cut " style="aspect-ratio:1.386;width:min(100%,calc(var(--u)*163.4901775891875));--iw:181.49%;--ih:141.44%;--il:-18.33%;--it:-20.65%"><img data-src="03%20-%20Irfan%20Channa%20-%20Tear%20of%20the%20Earth.jpg" alt="Tear of the Earth by Irfan Channa" decoding="async"></div></div><h3>Irfan Channa</h3><p>His practice centers on landscapes shaped by native places and journeys, blending memory, terrain and human presence through delicate monochrome works.</p><p class="cap"><b>Tear of the Earth</b>, graphite and coffee on paper</p></div><div><div class="fit"><div class="pic cut " style="aspect-ratio:1.257;width:min(100%,calc(var(--u)*148.35769291214837));--iw:200%;--ih:141.44%;--il:-25.4%;--it:-20.65%"><img data-src="09%20-%20Nasir%20Shehzad%20-%20Stillness%20on%20the%20Hillside.jpg" alt="Stillness on the Hillside by Nasir Shehzad" decoding="async"></div></div><h3>Nasir Shehzad</h3><p>His paintings celebrate Pakistan's northern regions, capturing natural beauty, cultural heritage and the emotional depth of place.</p><p class="cap"><b>Stillness on the Hillside</b>, oil on canvas</p></div></div><div class="wall one push" style="--h:78"><div><div class="fit"><div class="pic cut " style="aspect-ratio:1.081;width:min(100%,calc(var(--u)*84.33757661480435));--iw:232.56%;--ih:141.44%;--il:-35.58%;--it:-20.65%"><img data-src="17%20-%20Sajid%20Nawaz%20-%20Terrestrial%20Palimpsest%20Diptych.jpg" alt="Terrestrial Palimpsest by Sajjad Nawaz" decoding="async"></div></div><h3>Sajjad Nawaz</h3><p>His drawings investigate the hidden geographies of Cholistan, transforming terrain into memory, trace and visual reflection.</p><p class="cap"><b>Terrestrial Palimpsest</b>, charcoal on paper</p></div><div class="fit" style="align-items:flex-start;height:auto"><ul class="facts" style="width:100%"><li><span>Curator</span><span>Irfan Hasan</span></li><li><span>Venue</span><span>Taseer Art Gallery, Lahore</span></li><li><span>Opening</span><span>Friday, June 12, 2026</span></li><li><span>Address</span><span>8 Arif Jan Road, Lahore Cantonment</span></li></ul></div></div><p class="cap gap" style="--g:13">Cosmopolitan Art Magazine extends its sincere gratitude to <strong>Ms. Sanam Taseer</strong> and the team at <strong>Taseer Art Gallery</strong> for their hospitality and for allowing us to cover and document this exhibition.</p><div hidden></div><p class="folio"><b>36</b><span>Ummeed e Bahar</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front " id="page-37" aria-label="Page 37, Ummeed e Bahar"><div class="wall one" style="--h:132;row-gap:calc(var(--u)*18)"><div><div class="fit"><div class="pic cut " style="aspect-ratio:1.710;width:min(100%,calc(var(--u)*225.70485619990575));--iw:147.06%;--ih:141.44%;--il:-5.44%;--it:-20.65%"><img data-src="06%20-%20Kaleem%20Khan%20-%20Landscape%202.jpg" alt="Landscape 2 by Kaleem Khan" decoding="async"></div></div><h3>Kaleem Khan</h3><p>A distinguished Pakistani artist whose landscapes are inseparable from memory, culture and lived experience, revealing land as a living archive.</p><p class="cap"><b>Landscape 2</b>, oil on canvas</p></div><div><div class="fit"><div class="pic cut " style="aspect-ratio:1.474;width:min(100%,calc(var(--u)*194.5044790193305));--iw:170.65%;--ih:141.44%;--il:-14.16%;--it:-20.65%"><img data-src="12%20-%20Rababa%20Khalid%20Khan%20-%20Railway%20Station.jpg" alt="Railway Station by Rabbia Khalid Khan" decoding="async"></div></div><h3>Rabbia Khalid Khan</h3><p>Her work explores human presence within landscapes through soft pastels and cyanotype processes, creating images that feel meditative and indistinct.</p><p class="cap"><b>Railway Station</b>, soft pastels on paper</p></div><div><div class="fit"><div class="pic cut " style="aspect-ratio:0.996;width:min(100%,calc(var(--u)*131.43988684582746));--iw:252.53%;--ih:141.44%;--il:-45.2%;--it:-20.65%"><img data-src="14%20-%20Rana%20Naim%20Ul%20Hassan%20-%20Tranquility.jpg" alt="Tranquility by Raja Najam ul Hassan" decoding="async"></div></div><h3>Raja Najam ul Hassan</h3><p>His paintings reflect a personal connection with nature, capturing mood, atmosphere, scent and stillness through intimate landscape studies.</p><p class="cap"><b>Tranquility</b>, oil on canvas</p></div><div><div class="fit"><div class="pic cut " style="aspect-ratio:1.539;width:min(100%,calc(var(--u)*203.13437057991516));--iw:163.4%;--ih:141.44%;--il:-11.6%;--it:-20.65%"><img data-src="light/19-yawar-abbas-afternoon-in-parachinar.webp" alt="Afternoon In Parachinar by Yawar Abbas" decoding="async"></div></div><h3>Yawar Abbas</h3><p>His work reflects the transition from monochrome to colour, drawing from observation, memory and the textures of nature.</p><p class="cap"><b>Afternoon In Parachinar</b>, ink and watercolour on paper</p></div></div><p class="folio"><b>37</b><span>Ummeed e Bahar</span></p></section>
+<section class="page back poster" id="page-38" aria-label="Page 38, Muted Dialogues"><p class="sc">Exhibition in review</p><h2 class="t" style="--s:106">Muted<br>Dialogues</h2><p class="dek gap" style="--g:24;--t:17;max-width:calc(var(--u)*400)">A contemplative group exhibition exploring silence, restraint, minimal form and the power of slow looking in a visually saturated age.</p><div class="when"><p class="sc strong">June 12 to 20, 2026</p><p class="sc">Ejaz Art Gallery, Lahore</p></div><p class="who">Arif Hussain Khokhar, Bazil Habib, Faheem Abbas, Faizan Riedinger, Noshad Batoti, Sabir Ali Talpur, Sajid Ali, Sara Riaz Khan</p><p class="folio"><b>38</b><span>Muted Dialogues</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front " id="page-39" aria-label="Page 39, Muted Dialogues"><div style="margin:auto;width:calc(var(--u)*424)"><div class="pic cut " style="aspect-ratio:0.753;--iw:131.58%;--ih:123.92%;--il:-15.66%;--it:-9.79%"><img data-src="light/sabir-ascendance.webp" alt="Ascendance by Sabir Ali Talpur: black and white vertical lines that seem to vibrate" decoding="async"></div></div><p class="folio"><b>39</b><span><b>Ascendance</b>, Sabir Ali Talpur, acrylic on canvas</span></p></section>
+<section class="page back " id="page-40" aria-label="Page 40, Muted Dialogues"><h2>Muted Dialogues</h2><div class="b gap" style="--g:14;--t:13.4"><p class="first">Muted Dialogues emerges from a cultural moment saturated with noise, speed and relentless visual stimulation. Against this backdrop, the works gathered in this exhibition embrace reduction, restraint and pause.</p><p>Rather than competing for attention, the exhibition invites a slower mode of looking, one grounded in presence, contemplation and sustained engagement.</p><p>Working through minimal form, restrained palettes and subtle material interventions, the artists presented here explore the expressive potential of quietness. Small shifts in tone, texture, scale and light become significant, revealing themselves gradually over time.</p></div><div class="gap"><blockquote class="q" style="--s:25">“Quietness can be profoundly communicative, and within moments of stillness, perception deepens and meaning emerges.”</blockquote></div><div class="b push" style="--t:13.4"><p>Presented at Ejaz Art Gallery, Lahore, Muted Dialogues continues the gallery's engagement with contemporary visual culture through exhibitions that bring together diverse artistic voices and reflective curatorial narratives.</p><p>The exhibition offers viewers a space of stillness and reflection, encouraging them to move beyond immediacy and engage with works that unfold through time, attention and close looking.</p></div><p class="folio"><b>40</b><span>Muted Dialogues</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front " id="page-41" aria-label="Page 41, Muted Dialogues"><div class="pic cut top-bleed" style="aspect-ratio:2.100;--iw:115.47%;--ih:202.15%;--il:-7.74%;--it:-45.72%"><img data-src="light/faizan-alluring-prospects.webp" alt="Alluring Prospects by Faizan Riedinger: deep blue over green" decoding="async"></div><h2>Curatorial Statement</h2><div class="b gap" style="--g:14"><p>The exhibition approaches minimalism not as absence or emptiness, but as concentration — a deliberate distillation of form and gesture. Each mark, surface and spatial relationship carries weight, creating a visual language that resists excess while remaining deeply evocative.</p><p>Negative space functions not as a void but as an active field of possibility, opening space for reflection, interpretation and personal encounter.</p><p>In an era shaped by digital acceleration and infinite scrolling, Muted Dialogues proposes slowness as a subtle act of resistance. It encourages viewers to linger, attune themselves to nuance and engage with works that reveal their complexities gradually.</p></div><p class="folio"><b>41</b><span>Alluring Prospects, Faizan Riedinger</span></p></section>
+<section class="page back " id="page-42" aria-label="Page 42, Muted Dialogues"><div class="wall one" style="--h:134;row-gap:calc(var(--u)*10)"><div><div class="fit"><div class="pic cut " style="aspect-ratio:0.691;width:min(100%,calc(var(--u)*92.57378575357534));--iw:143.27%;--ih:123.76%;--il:-21.49%;--it:-9.78%"><img data-src="light/arif-natural-remnants.webp" alt="Natural Remnants by Arif Hussain Khokhar" decoding="async"></div></div><h3>Arif Hussain Khokhar</h3><p>His work explores residue, gesture, memory and the tension between permanence and disappearance through expressive monochromatic surfaces.</p><p class="cap"><b>Natural Remnants</b>, organic pigment / oil-based work</p></div><div><div class="fit"><div class="pic cut " style="aspect-ratio:0.851;width:min(100%,calc(var(--u)*114.0201198940471));--iw:117.92%;--ih:125.47%;--il:-8.84%;--it:-9.91%"><img data-src="light/bazil-between-dimensions.webp" alt="Between Dimensions by Bazil Habib" decoding="async"></div></div><h3>Bazil Habib</h3><p>His practice explores light, space and surreal environments, using architectural forms as symbolic motifs of growth, darkness and transformation.</p><p class="cap"><b>Between Dimensions</b>, acrylic on canvas</p></div><div><div class="fit"><div class="pic cut " style="aspect-ratio:1.185;width:min(100%,calc(var(--u)*158.78387195121954));--iw:137.17%;--ih:135.5%;--il:-18.52%;--it:-13.82%"><img data-src="light/faheem-between-flower-you.webp" alt="Between A Flower &amp; You by Faheem Abbas" decoding="async"></div></div><h3>Faheem Abbas</h3><p>His works reflect intimate moments of self, memory and relatable objects through simple forms and quiet visual narratives.</p><p class="cap"><b>Between A Flower &amp; You</b>, acrylic on canvas</p></div><div><div class="fit"><div class="pic cut " style="aspect-ratio:1.606;width:min(100%,calc(var(--u)*215.15370685213807));--iw:115.47%;--ih:154.56%;--il:-7.74%;--it:-23.18%"><img data-src="light/faizan-alluring-prospects.webp" alt="Alluring Prospects by Faizan Riedinger" decoding="async"></div></div><h3>Faizan Riedinger</h3><p>His hyper-minimal calligraphic abstractions explore rhythm, repetition, movement, vibration and meditative detail.</p><p class="cap"><b>Alluring Prospects</b>, ink and acrylic on canvas</p></div></div><p class="folio"><b>42</b><span>Muted Dialogues</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front " id="page-43" aria-label="Page 43, Muted Dialogues"><div class="wall one" style="--h:134;row-gap:calc(var(--u)*10)"><div><div class="fit"><div class="pic cut " style="aspect-ratio:1.163;width:min(100%,calc(var(--u)*155.87313131313132));--iw:117.92%;--ih:171.53%;--il:-8.84%;--it:-30.87%"><img data-src="light/noshad-untitled-i.webp" alt="Untitled I by Noshad Batoti" decoding="async"></div></div><h3>Noshad Batoti</h3><p>His freehand line-based works ask viewers to slow down, remain present and encounter the surface through sustained attention.</p><p class="cap"><b>Untitled I</b>, acrylic on paper</p></div><div><div class="fit"><div class="pic cut " style="aspect-ratio:0.753;width:min(100%,calc(var(--u)*100.9215751067052));--iw:131.58%;--ih:123.92%;--il:-15.66%;--it:-9.79%"><img data-src="light/sabir-ascendance.webp" alt="Ascendance by Sabir Ali Talpur" decoding="async"></div></div><h3>Sabir Ali Talpur</h3><p>His compositions investigate repeating patterns, precision, ambition, conviction and the personal structures we build through belief.</p><p class="cap"><b>Ascendance</b>, acrylic on canvas</p></div><div><div class="fit"><div class="pic cut " style="aspect-ratio:1.885;width:min(100%,calc(var(--u)*252.6386194690266));--iw:112.61%;--ih:176.99%;--il:-6.31%;--it:-39.29%"><img data-src="light/sajid-untitled-i.webp" alt="Untitled I by Sajid Ali" decoding="async"></div></div><h3>Sajid Ali</h3><p>His work explores visual perception through optical illusions, geometric forms, grids, colour relationships and layered square configurations.</p><p class="cap"><b>Untitled I</b>, acrylic on canvas</p></div><div><div class="fit"><div class="pic cut " style="aspect-ratio:0.680;width:min(100%,calc(var(--u)*91.09500068842077));--iw:145.77%;--ih:123.92%;--il:-22.74%;--it:-9.79%"><img data-src="light/sara-two-truths-i.webp" alt="Two Truths I by Sara Riaz Khan" decoding="async"></div></div><h3>Sara Riaz Khan</h3><p>Her layered abstract paintings explore personal experience, two truths, texture, orientation and the emotional complexity of human moments.</p><p class="cap"><b>Two Truths I</b>, oil and gesso on canvas</p></div></div><p class="folio"><b>43</b><span>Muted Dialogues</span></p></section>
+<section class="page back ink bleed" id="page-44" aria-label="Page 44, ATALVI Gelato"><div class="pic " style="--p:50% 45%;--hold:#5b0f1d"><img data-src="02_cherries_closeup.jpg" alt="Cherries being worked by hand in a black pan" decoding="async"></div></section>
+</div>
+<div class="leaf">
+<section class="page front blush" id="page-45" aria-label="Page 45, ATALVI Gelato"><p class="k">Food &amp; Culture · Lahore</p><h2 class="t h1l" style="--s:116">ATALVI<br><em>Gelato</em></h2><p class="dek gap" style="--g:22;--t:17.5">The handcrafted Italian gelato experience taking shape in Lahore — built around real flavour, craft, texture and founder Omer’s journey from one unforgettable scoop in London to a premium dessert space in Main Gulberg.</p><div class="cols2 push" style="grid-template-columns:calc(var(--u)*160) 1fr;align-items:end"><div class="pic " style="height:calc(var(--u)*168)"><img data-src="atalvi-outlet-main.jpg" alt="The lit ATALVI shopfront at night with a gelato cone held up" decoding="async"></div><ul class="facts"><li><span>Founder</span><span>Omer</span></li><li><span>Location</span><span>Main Gulberg, Lahore</span></li></ul></div><p class="folio"><b>45</b><span>ATALVI Gelato</span></p></section>
+<section class="page back " id="page-46" aria-label="Page 46, ATALVI Gelato"><h2 style="--s:46">From London to Lahore</h2><div class="b gap" style="--g:18"><p class="first">Some ideas begin with years of planning. Others begin with a single unforgettable scoop. For ATALVI Gelato founder Omer, that scoop came in London — pure, rich, smooth and memorable enough to spark a simple question: why not Lahore?</p><p>In Lahore’s growing dessert culture, where every new place tries to offer something sweet, ATALVI Gelato stands out with a quieter kind of confidence. It is not just about ice cream. It is about craft, flavour, texture, and the feeling of enjoying something made with intention.</p><p>Located in Main Gulberg, Lahore, ATALVI brings a premium Italian-style gelato experience to the city. With its promise of handcrafted luxury, real flavours and pure taste, the brand has created a dessert identity that feels refined, modern and rooted in quality.</p></div><div class="push"><blockquote class="q" style="--s:30">“From London to Lahore, the soul remained the same: honest flavour, rich texture and a scoop that feels memorable.”</blockquote></div><p class="folio"><b>46</b><span>ATALVI Gelato</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front " id="page-47" aria-label="Page 47, ATALVI Gelato"><div class="pic top-bleed zoom" style="height:calc(var(--u)*282);--p:50% 25%"><img data-src="Chef.jpeg" alt="Omer, founder of ATALVI, in an apron" decoding="async"></div><p class="k">Meet the Founder</p><h2>Omer’s Journey</h2><div class="b gap" style="--g:12"><p>Behind ATALVI is its founder, Omer, whose journey began with a scoop of gelato in London. It was the kind of gelato that stays with you — pure, rich and unforgettable.</p><p>That one experience sparked the idea of recreating the same feeling here in Pakistan, using authentic Italian recipes and real ingredients so people would not have to travel abroad to taste that kind of gelato again.</p><p>His training and passion for the craft helped shape ATALVI into more than a dessert shop. It became a space where Italian gelato tradition meets Lahore’s evolving appreciation for premium food experiences.</p></div><p class="folio"><b>47</b><span>ATALVI Gelato</span></p></section>
+<section class="page back blush" id="page-48" aria-label="Page 48, ATALVI Gelato"><ul class="strip"><li><div class="pic " style="--p:50% 28%"><img data-src="01_chef_prep_clean.jpg" alt="Fresh Preparation" decoding="async"></div><p><b>Fresh Preparation</b>Behind every scoop is a process built around real ingredients and careful preparation.</p></li><li><div class="pic " style="--p:50% 50%"><img data-src="02_cherries_closeup.jpg" alt="Real Ingredients" decoding="async"></div><p><b>Real Ingredients</b>ATALVI’s flavour story begins with ingredients that feel fresh, rich and true to taste.</p></li></ul><h2 style="--s:30">What Does ATALVI Mean?</h2><div class="b gap" style="--g:10;--t:12.3"><p>One of the questions people often ask the brand is simple: what does ATALVI mean? In a Q&amp;A session with the chef, the brand shared that ATALVI basically means “Italian” in Urdu. The name connects directly to the heart of the brand — Italian gelato recreated for Lahore with authentic recipes, real ingredients and a focus on pure flavour.</p><p>This makes the name feel especially fitting. ATALVI is not just a random brand name; it reflects the Italian inspiration behind the gelato and the idea of bringing that same rich, smooth and unforgettable experience to Pakistan.</p><p>The Q&amp;A also explains what makes gelato different from regular ice cream. While ice cream is usually made with more cream, gelato is more milk-based, giving it a smoother texture and allowing the flavour to come through more clearly.</p><p>Every flavour begins long before it reaches the display cabinet. Fresh fruit is selected carefully, recipes are prepared from scratch, ingredients are balanced by hand and every batch is crafted with patience rather than shortcuts.</p></div><p class="folio"><b>48</b><span>ATALVI Gelato</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front blush" id="page-49" aria-label="Page 49, ATALVI Gelato"><ul class="strip"><li><div class="pic " style="--p:50% 62%"><img data-src="03_lemon_prep_action.jpg" alt="Balanced by Hand" decoding="async"></div><p><b>Balanced by Hand</b>Every ingredient is handled with care, allowing flavour, acidity and texture to come together.</p></li><li><div class="pic " style="--p:50% 40%"><img data-src="04_cherry_sauce_cooking.jpg" alt="Crafted Slowly" decoding="async"></div><p><b>Crafted Slowly</b>The making process reflects patience, technique and attention to detail.</p></li></ul><h2 style="--s:30">The Art of Gelato</h2><div class="b gap" style="--g:10;--t:12.3"><p>Gelato is often confused with regular ice cream, but the experience is different. Ice cream is generally more cream-based, while gelato is more milk-based. This gives gelato a smoother texture, a denser feel and a flavour that comes through more clearly.</p><p>ATALVI understands that difference. The brand presents gelato as something more thoughtful than a quick dessert. It is a small experience — one that begins with the look of the scoop and continues through the texture, flavour and aftertaste.</p><p>From the first glance, ATALVI feels like a brand that cares about presentation. The clean interiors, premium feel, carefully styled gelato and elegant flavour combinations come together to create a dessert space that feels fresh for Lahore.</p></div><p class="folio"><b>49</b><span>ATALVI Gelato</span></p></section>
+<section class="page back ink" id="page-50" aria-label="Page 50, ATALVI Gelato"><ul class="flav"><li>Crème Brûlée</li><li>Stracciatella</li><li>Black Forest</li><li>French Vanilla</li><li>Strawberry Cheesecake</li><li>Reese’s</li><li>Belgian Chocolate</li><li>Pistachio Kunafa</li><li>Mango</li><li>Coconut</li></ul><div class="b push" style="--t:13.5"><p>What makes ATALVI interesting is its focus on real taste rather than overly commercial sweetness. Their flavours feel crafted, layered and inspired by both international dessert culture and local preferences.</p><p>For our team at Cosmopolitan Art Magazine, the flavour that stood out the most was Pistachio Kunafa. It feels rich, textured and familiar, while still carrying the polished feel of a premium gelato flavour.</p></div><p class="folio"><b>50</b><span>ATALVI Gelato</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front " id="page-51" aria-label="Page 51, ATALVI Gelato"><h2 style="--s:28">Taste, Trust &amp; Return Visits</h2><div class="b gap" style="--g:8;--t:12.9"><p>One of the strongest parts of ATALVI’s story is that it does not feel forced. The brand seems to have grown through genuine love for the product. People did not just come for a scoop; they came back for the experience.</p><p>In one year, ATALVI has built a recognizable presence in Lahore’s dessert scene. It has attracted gelato lovers, food bloggers, families, content creators and people looking for something more premium than everyday ice cream.</p><p>The brand’s growth shows how Lahore’s food culture is changing. Customers are now more open to handcrafted concepts, premium desserts and places that offer a complete experience instead of just a product.</p></div><div class="push"><h2 style="--s:28">A Sweet Addition to Lahore’s Food Culture</h2><div class="b gap" style="--g:8;--t:12.9"><p>ATALVI’s identity is strongly inspired by Italian gelato culture, but it does not feel distant from Lahore. Instead, it finds a way to bring that international inspiration into a city that already loves rich flavours and memorable food experiences.</p><p>This is especially clear in flavours like Pistachio Kunafa, Mango, Coconut, Belgian Chocolate, Black Forest and Crème Brûlée, where global technique meets familiar taste preferences. The result is a menu that feels exciting but still approachable.</p><p>For Cosmopolitan Art Magazine, ATALVI is worth highlighting because it represents the creative side of food culture. It shows how a dessert brand can use flavour, design, storytelling and craft to create something memorable.</p></div></div><p class="folio"><b>51</b><span>ATALVI Gelato</span></p></section>
+<section class="page back bleed" id="page-52" aria-label="Page 52, Gadrung"><div class="pic " style="--hold:#8a5a22"><img data-src="light/1000779668.webp" alt="A table of Hyderabad Deccani dishes seen from above" decoding="async"></div></section>
+</div>
+<div class="leaf">
+<section class="page front blush" id="page-53" aria-label="Page 53, Gadrung"><p class="k">Hyderabad Deccani Cuisine · Art · Heritage</p><h2 class="t h1l" style="--s:114">Gadrung</h2><p class="dek gap" style="--g:26;--t:23">Gadrung is a Hyderabad Deccani restaurant located in DHA Lahore, founded in February 2025 by Shireen Bano Rizvi — a visual artist, miniature painter, and chef.</p><p class="dek push" style="--t:19">Rooted in authentic family recipes, pure ingredients, and traditional cooking methods, Gadrung brings the rich culinary memory of Hyderabad Deccan to Lahore.</p><p class="folio"><b>53</b><span>Gadrung</span></p></section>
+<section class="page back bleed" id="page-54" aria-label="Page 54, Shireen Bano Rizvi"><div class="pic " style="--p:50% 40%;--hold:#b99a72"><img data-src="light/shireen.webp" alt="Shireen Bano Rizvi seated behind a table of dishes" decoding="async"></div></section>
+</div>
+<div class="leaf">
+<section class="page front " id="page-55" aria-label="Page 55, Gadrung"><p class="k">Meet the Person</p><h2 style="--s:52">Shireen Bano Rizvi</h2><div class="b gap" style="--g:20;--t:15.5"><p class="first">Shireen Bano Rizvi is a visual artist, miniature painter, and chef. Her family hailed from the historic city of Hyderabad Deccan, where generations before her perfected recipes passed from mother to daughter and grandmother to grandchild.</p><p>Growing up, she listened to stories while the aroma of baghara baingan, khatti daal, and khubani ka meetha filled the house. To her, those dishes were as much a work of art as any painting.</p></div><div class="push"><blockquote class="q" style="--s:54">“Food, like art, preserves memory.”</blockquote></div><p class="folio"><b>55</b><span>Gadrung</span></p></section>
+<section class="page back " id="page-56" aria-label="Page 56, Gadrung"><h2 style="--s:44">The Story Behind the Name</h2><div class="b gap" style="--g:18"><p>Though she loved academia, Shireen often felt the flavors of her heritage deserved a wider audience. One evening, while preparing a family feast for friends, an idea took root: if paintings could preserve memory on canvas, perhaps food could preserve memory on a plate.</p><p>A coloring technique in miniature painting is known as Gadrung, and the word also refers to opaque foods like meat. A friend, Shajia, suggested that the name could paint both canvases at the same time — visual art and culinary art.</p><p>A year later, Shireen opened a restaurant dedicated to the cuisine of Hyderabad Deccan. The walls displayed her own paintings, and the kitchen followed treasured family recipes with the same care an artist gives to a masterpiece.</p></div><div class="push"><blockquote class="q" style="--s:32">“She had never truly changed careers — she had simply found a larger canvas.”</blockquote></div><p class="folio"><b>56</b><span>Gadrung</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front " id="page-57" aria-label="Page 57, Gadrung"><div class="pic top-bleed" style="height:calc(var(--u)*350);--p:50% 70%;--hold:#8a5a22"><img data-src="light/1000779647.webp" alt="Spiced roast chicken on a painted plate among bowls" decoding="async"></div><h2>A Taste of Hyderabad Deccan</h2><div class="b gap" style="--g:12;--t:13.6"><p>Located in DHA Lahore, Gadrung was created with the vision of offering authentic and healthy Hyderabadi cuisine. Every dish is cooked strictly in pure mustard oil and desi ghee, with organic wheat flour specially sourced from real wheat.</p><p>All spices are true to their recipes and personally sourced by Shireen from Lahore’s inner city, with no quick or ready-made pastes used. Each recipe is followed with careful detail to preserve its traditional taste, aroma, and character.</p><p>The use of pure ingredients also makes Gadrung’s food lighter, easier to digest, and, in Shireen’s words, “healthier than home.”</p></div><p class="folio"><b>57</b><span>Gadrung</span></p></section>
+<section class="page back " id="page-58" aria-label="Page 58, Gadrung"><div class="pic top-bleed" style="height:calc(var(--u)*206);--hold:#8a5a22"><img data-src="light/1000779662.webp" alt="Biryani and curries in clay and steel bowls" decoding="async"></div><h2 style="--s:31">A Feast of Tradition</h2><div class="b gap" style="--g:8;--t:13.4"><p>From aromatic rice and slow-cooked curries to rich gravies and traditional desserts, Gadrung celebrates the detail, patience, and generosity of Hyderabad Deccan cuisine.</p></div><h2 class="gap" style="--s:31;--g:16">Current Focus &amp; Upcoming Work</h2><div class="b gap" style="--g:8;--t:13.4"><p>Gadrung has hosted several pop-ups across Lahore, but Shireen now feels it is time to focus fully on her own space and continue improving Gadrung’s internal systems, service, and dining experience.</p><p>Shireen recently exhibited her artwork in Karachi and continues to participate in exhibitions. Another exhibition is expected in Lahore, with details to be announced soon.</p></div><h3 class="push" style="--s:22">Where Food Becomes Memory</h3><p class="dek" style="--t:16;color:var(--magenta);margin-top:calc(var(--u)*6)">Gadrung stands as a rare example of how artistic practice can move beyond the gallery — preserving heritage through taste, storytelling, and tradition.</p><p class="folio"><b>58</b><span>Gadrung</span></p></section>
+</div>
+<div class="leaf">
+<section class="page front mag" id="page-59" aria-label="Page 59, Issue 01"><p class="k">Issue 02</p><h2 class="t h1l" style="--s:78">Become Part of Our Next Issue</h2><p class="dek gap" style="--g:24">We welcome artists, curators, galleries, architects, designers, food creators, creative businesses and cultural spaces to share their stories with Cosmopolitan Art Magazine Pakistan.</p><div class="btns gap" style="--g:24"><a href="mailto:feature@cosmopolitanartmagazinepk.online?subject=Issue%2002%20Feature%20Submission">Submit Your Story</a></div><div class="push"><h2 style="--s:27">Want a Printed Copy?</h2><div class="b gap" style="--g:8"><p>If you would like the printed version of our magazine delivered to your home, please DM us on Instagram. Limited first-edition printed copies will be available.</p></div><p class="cap gap" style="--g:12"><a href="https://www.instagram.com/cosmopolitanartmagazine.pk/">@cosmopolitanartmagazine.pk</a></p></div><p class="folio"><b>59</b><span>Issue 01</span></p></section>
+<section class="page back mag" id="page-60" aria-label="Page 60, Back cover"><div style="margin:auto;width:calc(var(--u)*226)"><div class="pic " style="height:calc(var(--u)*488);--hold:#b98b3e"><img data-src="light/1000023879.webp" alt="Floral Crane by Saqiba Suleman" decoding="async"></div></div><p style="text-align:center;font:700 calc(var(--u)*24)/1.2 var(--serif)">Cosmopolitan <em style="color:var(--petal)">Art</em> Magazine</p><p class="cap" style="text-align:center">Artwork: <b>Floral Crane</b>, Saqiba Suleman</p><p class="cap" style="text-align:center"><a href="index.html">cosmopolitanartmagazinepk.online</a></p></section>
+</div>
+</div></main>
+<dialog id="menu" aria-label="Contents"><button class="shut" type="button">Close</button><h2>Contents</h2><ol class="toc"><li><a href="#page-4" data-go="4"><i>4</i><span><b>Rashid Rana</b><span>A special feature on one of the leading contemporary artists from South Asia today.</span></span></a></li><li><a href="#page-5" data-go="5"><i>5</i><span><b>Exhibitions</b><span>Dates, venues and every artist</span></span></a></li><li><a href="#page-6" data-go="6"><i>6</i><span><b>Saba Haroon</b><span>Origami · Mixed Media · Lahore, Pakistan</span></span></a></li><li><a href="#page-10" data-go="10"><i>10</i><span><b>Ramzan Jafri</b><span>Miniature Painting · Contemporary Book Art · NCA Lahore</span></span></a></li><li><a href="#page-12" data-go="12"><i>12</i><span><b>Saqiba Suleman</b><span>Figurative Painting · Floral Symbolism · Magical Realism</span></span></a></li><li><a href="#page-16" data-go="16"><i>16</i><span><b>We Bleed</b><span>Lahore’s first menstrual awareness exhibition</span></span></a></li><li><a href="#page-24" data-go="24"><i>24</i><span><b>Fugitive Bodies</b><span>A powerful exhibition on memory, movement, archives, migration, identity and belonging.</span></span></a></li><li><a href="#page-32" data-go="32"><i>32</i><span><b>Ummeed e Bahar</b><span>A thoughtfully curated show exploring hope, landscape, memory and renewal.</span></span></a></li><li><a href="#page-38" data-go="38"><i>38</i><span><b>Muted Dialogues</b><span>A contemplative exhibition exploring silence, restraint and the expressive power of minimal form.</span></span></a></li><li><a href="#page-44" data-go="44"><i>44</i><span><b>ATALVI Gelato</b><span>A handcrafted Italian gelato experience in Lahore, built around real flavour and craft.</span></span></a></li><li><a href="#page-52" data-go="52"><i>52</i><span><b>Gadrung</b><span>A Hyderabad Deccani restaurant story rooted in heritage, memory and authentic flavour.</span></span></a></li><li><a href="#page-59" data-go="59"><i>59</i><span><b>Your Story</b><span>Become part of our next issue</span></span></a></li></ol></dialog>
+<script>
+{
+  const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const book=$('.book'),leaves=$$('.leaf'),pages=$$('.page'),N=leaves.length,last=pages.length;
+  const prev=$('#prev'),next=$('#next'),out=$('output'),range=$('.where input'),mode=$('#mode'),full=$('#full'),menu=$('#menu');
+  let cur=0,scroll=false,timer=0; // cur = how many leaves are turned
+  const load=p=>$$('img[data-src]',p).forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});
+  // The open spread's pictures come first; the pages either side follow once those have arrived
+  let round=0;
+  const done=i=>i.complete?0:new Promise(r=>{i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true})});
+  async function fetchAround(){
+    const mine=++round,open=[leaves[cur]?.children[0],leaves[cur-1]?.children[1]].filter(Boolean);
+    open.forEach(load);
+    await Promise.all(open.flatMap(p=>$$('img',p)).map(done));
+    for(const p of [leaves[cur]?.children[1],leaves[cur+1]?.children[0],leaves[cur-1]?.children[0],leaves[cur-2]?.children[1]]){
+      if(mine!==round)return;
+      if(p){load(p);await Promise.all($$('img',p).map(done))}
+    }
+  }
+  const leafOf=n=>Math.floor(n/2);           // page number -> leaves turned when it is showing
+  const pageOf=c=>c===0?1:c*2;               // first page showing
+
+  function label(){
+    const a=scroll?spot:pageOf(cur);
+    out.textContent=scroll||a===1||a===last?`Page ${a} of ${last}`:`Pages ${a}–${a+1} of ${last}`;
+    range.value=cur;range.setAttribute('aria-valuetext',out.textContent);
+    history.replaceState(null,'','#p'+a);
+  }
+  function settle(){
+    leaves.forEach((l,i)=>{
+      const near=i===cur||i===cur-1;
+      l.classList.toggle('away',!near);l.style.zIndex=i<cur?i:N-i;
+      const [f,b]=l.children;
+      f.inert=i!==cur;b.inert=i!==cur-1;
+    });
+    fetchAround();
+  }
+  function go(c,quick){
+    c=Math.max(0,Math.min(N,c));
+    if(c===cur&&!quick)return;
+    clearTimeout(timer);
+    const step=Math.abs(c-cur)===1&&!quick,from=cur;
+    book.classList.toggle('still',!step);
+    settle();
+    cur=c;
+    if(step){
+      const mover=leaves[Math.min(from,c)];
+      [cur,cur-1].forEach(i=>leaves[i]?.classList.remove('away'));
+      leaves.forEach((l,i)=>l.style.zIndex=l===mover?N+5:i<cur?i:N-i);
+      void book.offsetWidth;
+      timer=setTimeout(settle,1050);
+    }
+    leaves.forEach((l,i)=>l.classList.toggle('turned',i<cur));
+    book.classList.toggle('start',cur===0);book.classList.toggle('end',cur===N);
+    prev.disabled=cur===0;next.disabled=cur===N;
+    if(!step)settle();
+    label();
+  }
+
+  // Scroll view
+  let spot=1;
+  const seen=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&load(e.target)),{rootMargin:'1200px 0px'});
+  const where=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){spot=pages.indexOf(e.target)+1;label()}}),{rootMargin:'-45% 0px -45% 0px'});
+  function setScroll(on,at){
+    scroll=on;document.body.classList.toggle('scroll',on);
+    mode.textContent=on?'Page view':'Scroll view';
+    if(on){
+      leaves.forEach(l=>{l.classList.remove('away');[...l.children].forEach(p=>p.inert=false)});
+      pages.forEach(p=>{seen.observe(p);where.observe(p)});
+      spot=at;pages[at-1].scrollIntoView();label();
+    }else{seen.disconnect();where.disconnect();scrollTo(0,0);cur=leafOf(at);go(cur,true)}
+  }
+  const open=n=>{menu.close();scroll?pages[n-1].scrollIntoView():go(leafOf(n))};
+
+  // First page: from the address, for example issue-01-magazine.html#p24
+  const first=Math.max(1,Math.min(last,parseInt(location.hash.replace(/\D/g,''))||1));
+  const small=matchMedia('(max-width:820px)');
+  if(small.matches)setScroll(true,first);else{cur=leafOf(first);go(cur,true)}
+  small.addEventListener('change',e=>setScroll(e.matches,scroll?spot:pageOf(cur)));
+
+  prev.addEventListener('click',()=>go(cur-1));next.addEventListener('click',()=>go(cur+1));
+  range.addEventListener('input',()=>go(+range.value));
+  mode.addEventListener('click',()=>setScroll(!scroll,scroll?spot:pageOf(cur)));
+  document.addEventListener('keydown',e=>{
+    if(scroll||menu.open||e.target===range||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);
+    else if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);
+    else if(e.key==='Home')go(0);else if(e.key==='End')go(N);
+  });
+  let x0=null;
+  book.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  book.addEventListener('touchend',e=>{if(scroll||x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>45)go(cur+(d<0?1:-1));x0=null});
+  if(document.fullscreenEnabled){
+    full.addEventListener('click',()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen());
+    document.addEventListener('fullscreenchange',()=>full.textContent=document.fullscreenElement?'Exit full screen':'Full screen');
+  }else full.hidden=true;
+  $('#toc').addEventListener('click',()=>menu.showModal());
+  menu.addEventListener('click',e=>{if(e.target===menu||e.target.closest('.shut'))menu.close()});
+  document.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(a){e.preventDefault();open(+a.dataset.go)}});
+  addEventListener('beforeprint',()=>{pages.forEach(load);document.body.classList.remove('scroll')});
+  addEventListener('afterprint',()=>document.body.classList.toggle('scroll',scroll));
+}
+</script>
+</body>
+</html>
