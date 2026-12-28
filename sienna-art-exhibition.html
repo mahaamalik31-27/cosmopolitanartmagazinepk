@@ -43,7 +43,7 @@ footer{padding:4rem 2rem;background:#fafafa;border-top:1px solid var(--line)}.fo
 @media(max-width:900px){.nav-links{display:none}.hero{grid-template-columns:1fr;gap:2.5rem}.meta{grid-template-columns:1fr 1fr}.meta div:nth-child(2n){border-right:0}.meta div{border-bottom:1px solid var(--line)}.note-grid{grid-template-columns:1fr}.note-side{position:static}.team,.works{grid-template-columns:1fr 1fr}.names{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){nav{padding:0 1.2rem}.hero{padding:4.8rem 1.25rem 3rem}.hero h1{font-size:3.45rem}.section{padding:4rem 1.25rem}.meta,.team,.works,.names{grid-template-columns:1fr}.meta div{border-right:0}.work img{height:430px}.team-card{padding:1.4rem}.footer-grid{grid-template-columns:1fr;text-align:center}.footer-links{align-items:center}.footer-follow{padding:3rem 0 0}}
 </style>
-</head>
+<style>.pm-toggle,.pm-menu{display:none}.pm-toggle,.pm-close{background:none;border:0;color:#111;cursor:pointer;padding:8px;line-height:1}.pm-toggle{font-size:1.6rem}.pm-close{position:absolute;top:10px;right:12px;font-size:2.2rem}@media(max-width:900px){.pm-toggle{display:block}.pm-menu.open{display:flex;position:fixed;inset:0;z-index:5000;background:#fff;flex-direction:column;align-items:center;justify-content:center;gap:clamp(1rem,3.6vh,2rem);overflow:auto}.pm-menu a{font-size:1rem;letter-spacing:.14em;text-transform:uppercase;color:#111;text-decoration:none}}</style></head>
 <body>
 <nav>
 <a class="logo" href="index.html">Cosmopolitan <em>Art</em> Magazine</a>
@@ -53,7 +53,7 @@ footer{padding:4rem 2rem;background:#fafafa;border-top:1px solid var(--line)}.fo
 <li><a href="issue-01.html">Issue 01</a></li>
 <li><a href="get-featured.html">Get Featured</a></li><li><a href="submissions.html">Writers</a></li>
 </ul>
-</nav>
+<button class="pm-toggle" type="button" aria-label="Open menu" aria-controls="phoneMenu" aria-expanded="false" onclick="phoneMenu(true)">&#9776;</button></nav><div class="pm-menu" id="phoneMenu"><button class="pm-close" type="button" aria-label="Close menu" onclick="phoneMenu(false)">&times;</button><a href="events.html">Events &amp; Culture</a><a href="artist-feature.html">Featured Artists</a><a href="featured-voices.html">Featured Voices</a><a href="impact-profiles.html">Impact Profiles</a><a href="issue-01.html">Issue 01</a><a href="get-featured.html">Get Featured</a><a href="submissions.html">Writers</a><a href="mailto:artcosmomagazine@gmail.com">Submit Work</a></div><script>function phoneMenu(o){var m=document.getElementById("phoneMenu"),t=document.querySelector(".pm-toggle");m.classList.toggle("open",o);t.setAttribute("aria-expanded",o);(o?m.querySelector(".pm-close"):t).focus();}document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.getElementById("phoneMenu").classList.contains("open"))phoneMenu(false);});</script>
 
 <header class="hero">
 <div>
