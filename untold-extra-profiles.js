@@ -141,11 +141,11 @@
     if(old){
       var nav=document.createElement('nav');
       nav.className='site-nav';
-      nav.innerHTML='<a href="index.html" class="site-logo">Cosmopolitan <em>Art</em> Magazine</a><ul class="site-links"><li><a href="events.html">Events & Culture</a></li><li><a href="artist-feature.html">Featured Artists</a></li><li><a href="featured-voices.html">Featured Voices</a></li><li><a href="issue-01.html">Issue 01</a></li><li><a href="get-featured.html">Get Featured</a></li></ul><a href="mailto:feature@cosmopolitanartmagazinepk.online" class="site-submit">Submit Work</a><button class="site-menu-toggle" aria-label="Menu">☰</button>';
+      nav.innerHTML='<a href="index.html" class="site-logo">Cosmopolitan <em>Art</em> Magazine</a><ul class="site-links"><li><a href="events.html">Events & Culture</a></li><li><a href="artist-feature.html">Featured Artists</a></li><li><a href="featured-voices.html">Featured Voices</a></li><li><a href="issue-01.html">Issue 01</a></li><li><a href="get-featured.html">Get Featured</a></li></ul><a href="mailto:artcosmomagazine@gmail.com" class="site-submit">Submit Work</a><button class="site-menu-toggle" aria-label="Menu">☰</button>';
       old.parentNode.insertBefore(nav,old);
       var mobile=document.createElement('div');
       mobile.className='site-mobile';
-      mobile.innerHTML='<a href="events.html">Events & Culture</a><a href="artist-feature.html">Featured Artists</a><a href="featured-voices.html">Featured Voices</a><a href="impact-profiles.html">Impact Profiles</a><a href="issue-01.html">Issue 01</a><a href="get-featured.html">Get Featured</a><a href="mailto:feature@cosmopolitanartmagazinepk.online">Submit Work</a>';
+      mobile.innerHTML='<a href="events.html">Events & Culture</a><a href="artist-feature.html">Featured Artists</a><a href="featured-voices.html">Featured Voices</a><a href="impact-profiles.html">Impact Profiles</a><a href="issue-01.html">Issue 01</a><a href="get-featured.html">Get Featured</a><a href="mailto:artcosmomagazine@gmail.com">Submit Work</a>';
       nav.parentNode.insertBefore(mobile,old);
       nav.querySelector('.site-menu-toggle').addEventListener('click',function(){mobile.classList.toggle('active');this.textContent=mobile.classList.contains('active')?'×':'☰';});
       mobile.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mobile.classList.remove('active');nav.querySelector('.site-menu-toggle').textContent='☰';});});
@@ -153,7 +153,7 @@
 
     var footer=document.querySelector('.footer');
     if(footer){
-      footer.innerHTML='<div class="site-footer-grid"><div><div class="site-footer-logo">Cosmopolitan <em>Art</em> Magazine</div><p class="site-footer-text">Celebrating emerging and established artists across Pakistan through exhibitions, editorials, visual storytelling, and curated features shaping contemporary South Asian art culture.</p></div><div><div class="site-footer-heading">Explore</div><div class="site-footer-links"><a href="events.html">Events & Culture</a><a href="artist-feature.html">Featured Artists</a><a href="featured-voices.html">Featured Voices</a><a href="issue-01.html">Issue 01</a></div></div><div><div class="site-footer-heading">Connect</div><div class="site-footer-links"><a href="get-featured.html">Get Featured</a><a href="mailto:feature@cosmopolitanartmagazinepk.online">Submit Work</a><a href="index.html">Home</a></div></div></div><div class="site-footer-bottom">© 2026 Cosmopolitan Art Magazine Pakistan · Untold Stories</div>';
+      footer.innerHTML='<div class="site-footer-grid"><div><div class="site-footer-logo">Cosmopolitan <em>Art</em> Magazine</div><p class="site-footer-text">Celebrating emerging and established artists across Pakistan through exhibitions, editorials, visual storytelling, and curated features shaping contemporary South Asian art culture.</p></div><div><div class="site-footer-heading">Explore</div><div class="site-footer-links"><a href="events.html">Events & Culture</a><a href="artist-feature.html">Featured Artists</a><a href="featured-voices.html">Featured Voices</a><a href="issue-01.html">Issue 01</a></div></div><div><div class="site-footer-heading">Connect</div><div class="site-footer-links"><a href="get-featured.html">Get Featured</a><a href="mailto:artcosmomagazine@gmail.com">Submit Work</a><a href="index.html">Home</a></div></div></div><div class="site-footer-bottom">© 2026 Cosmopolitan Art Magazine Pakistan · Untold Stories</div>';
     }
 
     setTimeout(sortArtistsAZ,0);
